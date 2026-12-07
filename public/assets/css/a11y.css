@@ -1,0 +1,643 @@
+/*==========================================================================
+   a11y.css : accessibilité (WCAG 2.2 AA), contrastes, cibles tactiles,
+   mouvement réduit et corrections responsive. Chargé APRÈS style.css.
+
+   Palette (voir variables :root de style.css) :
+   - texte sur fond clair : --color-secondary-text (#8a5a2b, 5,87:1 sur blanc)
+     à la place du sable #d4a373 (2,26:1) réservé aux fonds / texte sur fond sombre ;
+   - texte sur fond sable (#d4a373) : #222 (7,04:1) ;
+   - texte blanc sur vert #1a5d1a : 8,00:1.
+ ==========================================================================*/
+
+/*--------------------------------------------------------------------------
+   1. Lien d'évitement + cible du lien (le <main> n'est pas interactif)
+ --------------------------------------------------------------------------*/
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 8px;
+  z-index: 10000;
+  padding: 12px 20px;
+  font-weight: 700;
+  color: #fff;
+  background-color: var(--color-primary-300);
+  border-radius: 0 0 4px 4px;
+  transition: top 0.15s ease;
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 0;
+  color: #fff;
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/*--------------------------------------------------------------------------
+   2. Indicateur de focus visible (WCAG 2.4.7 et 2.4.11)
+ --------------------------------------------------------------------------*/
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Fonds sombres : anneau blanc (contraste >= 3:1) */
+.footer :focus-visible,
+.header-topbar :focus-visible,
+.page-title-light :focus-visible,
+.bg-overlay :focus-visible,
+.slider :focus-visible,
+.widget-banner :focus-visible,
+.bg-primary :focus-visible,
+.navbar .close-mobile-menu:focus-visible,
+.carousel-pause-overlay:focus-visible,
+.scroll-btn:focus-visible {
+  outline-color: #fff;
+}
+
+/* Les champs gardent un état de focus net (bordure + anneau) */
+.form-control:focus-visible {
+  border-color: var(--color-primary);
+  outline-offset: 0;
+}
+.footer .newsletter-form .form-control:focus-visible {
+  border-color: #fff;
+}
+
+/* Cases à cocher / boutons radio personnalisés : l'indicateur visuel prend le focus du champ natif */
+.custom-control-input:focus-visible ~ .custom-control-label::before {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/*--------------------------------------------------------------------------
+   3. Mouvement réduit (WCAG 2.3.3)
+ --------------------------------------------------------------------------*/
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*--------------------------------------------------------------------------
+   4. Contrastes (WCAG 1.4.3 et 1.4.11)
+ --------------------------------------------------------------------------*/
+/* Survol des liens : sable foncé sur fond clair, sable d'origine sur fond sombre */
+a:hover {
+  color: var(--color-secondary-text);
+}
+.footer a:hover,
+.header-topbar a:hover,
+.page-title-light a:hover,
+.bg-overlay a:hover,
+.slider a:hover,
+.widget-banner a:hover,
+.bg-primary a:hover {
+  color: var(--color-secondary);
+}
+
+/* Sur-titres de section : texte sable foncé sur fond clair */
+.heading-subtitle {
+  color: var(--color-secondary-text);
+}
+.bg-overlay .heading-subtitle,
+.bg-primary .heading-subtitle,
+.footer .heading-subtitle {
+  color: var(--color-secondary);
+}
+/* Libellés .color-secondary placés sur un fond clair (page contact) */
+.contact-layout1 .color-secondary,
+.contact-layout5 .color-secondary {
+  color: var(--color-secondary-text) !important;
+}
+
+/* Boutons : le sable est un fond, le texte dessus est sombre (7,04:1) */
+.btn-secondary,
+.btn-primary:active,
+.btn-primary:focus,
+.btn-primary:not(.btn-outlined):hover,
+.btn-secondary.btn-outlined:hover,
+.btn-light:hover,
+.btn-contact:hover {
+  color: #222;
+}
+/* ... sauf quand le survol d'un .btn-secondary repasse au vert (texte blanc) */
+.btn-secondary:active,
+.btn-secondary:focus,
+.btn-secondary:hover:not(.btn-link),
+.btn-secondary:hover:not(.btn-underlined) {
+  color: #fff;
+}
+.btn-secondary.btn-outlined {
+  color: var(--color-secondary-text);
+}
+.btn-light,
+.btn-light:active,
+.btn-light:focus,
+.btn-link.btn-secondary,
+.btn-secondary-style2:active,
+.btn-secondary-style2:focus,
+.btn-secondary-style2:not(.btn-outlined):hover {
+  color: var(--color-secondary-text);
+}
+.btn-link.btn-secondary:hover {
+  color: var(--color-primary);
+}
+/* Dans les sections sombres, les liens-boutons sable restent sable */
+.bg-overlay .btn-link.btn-secondary,
+.footer .btn-link.btn-secondary {
+  color: var(--color-secondary);
+}
+
+/* Éléments à fond sable : texte et icônes sombres */
+.post-item .post-meta-cat,
+.service-item .service-category,
+.slider .slide-subtitle.highlighted,
+.page-title-layout4 .pagetitle-categorey,
+.home-nav,
+.cart-counter,
+.video-btn .video-player,
+.features-list-layout3 .feature-item:before,
+.contact-layout5 .rating-stars,
+.widget-tags ul li a,
+.fancybox-layout2 .fancybox-item .fancybox-icon {
+  color: #222 !important;
+}
+.fancybox-layout2 .fancybox-item:hover .fancybox-icon {
+  color: #fff !important;
+}
+.widget-tags ul li a:hover {
+  color: #fff !important;
+}
+
+/* Messages d'erreur : rouge plus foncé (6,5:1 sur blanc, reste >= 4,5:1 sur gris clair) */
+.invalid-feedback,
+.text-danger,
+.contact-panel .text-danger {
+  color: #b02a37 !important;
+}
+.text-success {
+  color: #157347 !important;
+}
+
+/* Bordures de champs : 3,44:1 sur blanc (WCAG 1.4.11) */
+.form-control {
+  border-color: #7d8e89;
+}
+.form-control:focus {
+  border-color: var(--color-primary);
+}
+.footer .newsletter-form .form-control {
+  border-color: #8fa39d;
+}
+.custom-control-label::before {
+  border-color: #5b6e68;
+}
+
+/*--------------------------------------------------------------------------
+   5. Formulaires : honeypot, messages, boutons radio / cases personnalisés
+ --------------------------------------------------------------------------*/
+/* Honeypot : hors écran, invisible, ignoré des lecteurs d'écran (aria-hidden dans le HTML) */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+
+.invalid-feedback.d-block,
+.form-feedback {
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.form-status {
+  font-weight: 700;
+}
+
+/* Les contrôles natifs restent accessibles au clavier et aux lecteurs d'écran
+   (display:none les retirait de l'ordre de tabulation) */
+.custom-checkbox input[type=checkbox],
+.custom-checkbox input[type=radio] {
+  display: block;
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+/* Case visible plus grande (cible >= 24 px) */
+.custom-control-label {
+  padding-left: 36px;
+  min-height: 24px;
+  line-height: 24px;
+}
+.custom-control-label::before {
+  top: 0;
+  width: 24px;
+  height: 24px;
+}
+.custom-control-input:checked ~ .custom-control-label::before,
+.custom-control-input:not(:disabled):active ~ .custom-control-label::before {
+  border-width: 7px;
+  border-color: var(--color-primary);
+}
+.checkbox-controls .custom-checkbox label {
+  color: var(--color-gray-300);
+}
+
+/* Fieldset des formulaires : pas de cadre navigateur */
+fieldset.form-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 30px;
+  min-width: 0;
+}
+fieldset.form-fieldset > legend {
+  float: none;
+  width: auto;
+  padding: 0;
+  margin-bottom: 10px;
+  font-size: inherit;
+  font-weight: 700;
+  color: var(--color-primary-700);
+}
+
+/*--------------------------------------------------------------------------
+   6. Menu burger / navigation mobile
+ --------------------------------------------------------------------------*/
+body.menu-lock {
+  overflow: hidden;
+}
+
+/* Cible tactile >= 44 px sans déplacer les 3 lignes : zone cliquable élargie */
+.navbar .navbar-toggler::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  bottom: -16px;
+  left: -12px;
+  right: -12px;
+}
+/* Lignes du burger : vert foncé sur blanc (11:1) au lieu du sable (2,26:1), 2 px d'épaisseur */
+.navbar .navbar-toggler .menu-lines:before,
+.navbar .navbar-toggler .menu-lines:after,
+.navbar .navbar-toggler .menu-lines span,
+.header .navbar .navbar-toggler .menu-lines:before,
+.header .navbar .navbar-toggler .menu-lines:after,
+.header .navbar .navbar-toggler .menu-lines span {
+  height: 2px;
+  background-color: var(--color-primary-200);
+}
+
+@media (max-width: 991px) {
+  .navbar .close-mobile-menu {
+    width: 44px;
+    height: 44px;
+    line-height: 42px;
+    font-size: 18px;
+  }
+  .navbar .navbar-collapse .navbar-nav .nav-item-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* Sous-menus desktop : ouverts aussi au focus clavier (en plus du survol), masquables avec Échap */
+@media (min-width: 992px) {
+  .navbar .nav-item.has-dropdown:focus-within > .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .navbar .nav-item.has-dropdown.dd-dismissed:focus-within > .dropdown-menu,
+  .navbar .nav-item.has-dropdown.dd-dismissed:hover > .dropdown-menu {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+  }
+}
+
+/*--------------------------------------------------------------------------
+   7. Accordéons : <h3><button> à la place de <div><a href="#">
+ --------------------------------------------------------------------------*/
+.accordion-header {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+button.accordion-title {
+  width: 100%;
+  margin: 0;
+  padding-top: 0;
+  padding-right: 0;
+  padding-bottom: 0;
+  text-align: left;
+  line-height: inherit;
+  background: transparent;
+  border: 0;
+  text-transform: none;
+}
+button.accordion-title:hover {
+  color: var(--color-primary-200);
+}
+/* Remplace .accordion-item.opened ... (état géré à la main en jQuery) par l'état réel Bootstrap */
+.accordion-title:not(.collapsed):after {
+  color: var(--color-white);
+  background-color: var(--color-primary);
+  transform: rotate(0);
+}
+.accordion-light .accordion-title:not(.collapsed) {
+  color: var(--color-secondary);
+}
+.accordion-light button.accordion-title:hover {
+  color: var(--color-white);
+}
+.accordion-light .accordion-title:not(.collapsed):hover {
+  color: var(--color-secondary);
+}
+
+/*--------------------------------------------------------------------------
+   8. Carrousels : points >= 24 px, bouton pause/lecture
+ --------------------------------------------------------------------------*/
+.slick-dots li {
+  height: 24px;
+  align-items: center;
+}
+.slick-dots li button {
+  height: 24px;
+  padding: 9px 0;
+  box-sizing: border-box;
+  background-clip: content-box;
+}
+
+.carousel-pause {
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: #fff;
+  background-color: rgba(34, 34, 34, 0.85);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.carousel-pause-overlay {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+}
+.carousel-pause-inline {
+  display: flex;
+  margin: 12px auto 0;
+  border-color: var(--color-primary-200);
+}
+.carousel-pause:hover,
+.carousel-pause:focus-visible {
+  background-color: #000;
+}
+
+/* Galerie : les colonnes cachées ne laissent pas de trous */
+.gallery-hidden {
+  display: none;
+}
+
+/*--------------------------------------------------------------------------
+   9. Cibles tactiles >= 24 px (WCAG 2.5.8)
+ --------------------------------------------------------------------------*/
+.btn-link {
+  min-height: 24px;
+}
+.social-icons li a {
+  min-width: 40px;
+  min-height: 40px;
+}
+.scroll-btn {
+  min-height: 44px;
+}
+
+/*--------------------------------------------------------------------------
+   10. Responsive
+ --------------------------------------------------------------------------*/
+/* Boutons compacts : plus de largeur minimale de 195 px, hauteur tactile de 44 px */
+.btn.btn-sm {
+  min-width: 0;
+  height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+.form-control.form-control-sm {
+  height: 44px;
+  padding: 0 12px;
+}
+
+/* Formulaire newsletter du pied de page : pas de débordement dès 320 px */
+.footer .newsletter-form {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer .newsletter-form .form-control {
+  flex: 1 1 220px;
+  min-width: 0;
+  margin-right: 0 !important;
+}
+.footer .newsletter-form .btn {
+  flex: 0 0 auto;
+}
+@media (max-width: 575px) {
+  .footer .newsletter-form .btn {
+    width: 100%;
+  }
+}
+
+/* Boutons de montant du don : retour à la ligne propre */
+.amount-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.amount-buttons .btn {
+  flex: 1 1 110px;
+}
+
+/* Hero : hauteur de vue dynamique (iOS) et paysage mobile */
+.slider .slide-item {
+  height: calc(100vh - 160px);
+  height: calc(100svh - 160px);
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .slider .slide-item {
+    height: auto;
+    min-height: 100svh;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+}
+
+/* Cartes à image latérale (liste des projets) : empilées sur mobile (flex-column flex-sm-row dans la vue) */
+@media (max-width: 575.98px) {
+  .service-item.flex-column .service-img {
+    min-width: 0 !important;
+    height: 200px;
+  }
+  .service-item.flex-column .service-img img {
+    height: 100% !important;
+  }
+}
+
+/*--------------------------------------------------------------------------
+   11. Pied de page : messages d'erreur lisibles sur fond sombre
+ --------------------------------------------------------------------------*/
+.footer .invalid-feedback,
+.footer .text-danger {
+  color: #ffc2c8 !important;
+}
+.footer .newsletter-form .form-control.is-invalid {
+  border-color: #ffc2c8;
+  background-image: none;
+}
+
+/*--------------------------------------------------------------------------
+   12. Débordements corrigés à la source (le masque overflow-x ne doit plus cacher de défauts)
+ --------------------------------------------------------------------------*/
+/* Flèches du hero : plus de demi-flèche hors écran sur mobile */
+@media (max-width: 575.98px) {
+  .slider .slick-arrow {
+    display: none !important;
+  }
+}
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .slider .slick-arrow.slick-prev {
+    left: 4px;
+  }
+  .slider .slick-arrow.slick-next {
+    right: 4px;
+  }
+}
+/* Sections dont les lignes dépassent volontairement (décors) : le débordement est rogné sans créer de
+   conteneur de défilement (clip), ce qui préserve position:sticky du bandeau « processus ». */
+.banner-layout7,
+.work-process-layout2,
+.clients {
+  overflow-x: clip;
+}
+
+/*--------------------------------------------------------------------------
+   13. Corrections issues de l'audit axe-core
+ --------------------------------------------------------------------------*/
+/* Barre supérieure (fond sombre) : texte clair (le gris du corps y faisait 2,67:1) */
+.header-topbar .contact-list li,
+.header-topbar .contact-list li span,
+.header-topbar .contact-list li a {
+  color: var(--color-gray-400);
+}
+.header-topbar .contact-list li a:hover {
+  color: var(--color-white);
+}
+
+/* Pastilles de catégorie (fond sable) : lien en texte sombre */
+.post-item .post-meta-cat a,
+.post-item .post-meta-cat a:hover {
+  color: #222 !important;
+}
+
+/* Cibles >= 24 px : plan du site et liens légaux du pied de page */
+.sitemap-links li {
+  margin-bottom: 2px;
+}
+.sitemap-links a,
+.footer .footer-copyright-links li a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+
+/* Encart de recherche du blog (fond vert) : titre blanc et bouton de recherche de 44 px */
+.widget-search .widget-title {
+  color: var(--color-white);
+}
+.widget-search .widget-form-search .btn {
+  min-width: 44px;
+  padding: 0 10px;
+  right: 10px;
+}
+
+/* Sous-menus du menu mobile : fond blanc, donc texte foncé (le gris clair #a6b2ae du thème, prévu pour le
+   sous-menu sombre du bureau, y faisait 2,19:1). */
+@media (max-width: 991.98px) {
+  .navbar .dropdown-menu .nav-item > .nav-item-link {
+    color: var(--color-gray-300);
+  }
+  .navbar .dropdown-menu .nav-item > .nav-item-link:hover {
+    color: var(--color-primary);
+  }
+}
+
+/* ---- Remplacement léger de Font Awesome 5 (4 icônes utilisées sur le front : plus, times, star, spinner) ---- */
+.fa-plus::before,.fa-times::before,.fa-star::before{display:inline-block;font-style:normal;line-height:1}
+.fa-plus::before{content:"+";font-weight:700}
+.fa-times::before{content:"\00d7";font-weight:700}
+.fa-star::before{content:"\2605"}
+.fa-spinner{display:inline-block;width:1em;height:1em;border:.15em solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-.125em;box-sizing:border-box}
+.fa-spin{animation:fa-spin-lite 1s linear infinite}
+@keyframes fa-spin-lite{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.fa-spin{animation-duration:2.5s}}
+
+/* Anti-CLS : avant l'initialisation de Slick (JS en defer), seul le premier élément est affiché, pour éviter l'empilement puis l'effondrement des slides. */
+.slick-carousel:not(.slick-initialized) > *:not(:first-child){display:none}
+
+/* ---- Flèches des menus : Font Awesome 5 ayant été retiré, le chevron est dessiné par un masque SVG (aucune police) ---- */
+.navbar .dropdown-toggle::after,
+.lang-dropdown .lang-dropdown-toggle::after,
+.navbar .nav-item [data-bs-toggle=dropdown]::after {
+  content: "" !important;
+  font-family: inherit;
+  display: inline-block;
+  width: .7em;
+  height: .7em;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 5.5l5 5 5-5' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 5.5l5 5 5-5' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+@media (max-width: 991px) {
+  .navbar .nav-item [data-bs-toggle=dropdown]::after {
+    width: 50%;
+    height: 35px;
+    padding: 0 15px 0 0;
+    background-color: currentColor;
+    -webkit-mask-size: .8em; mask-size: .8em;
+    -webkit-mask-position: right 15px center; mask-position: right 15px center;
+  }
+  .navbar .nav-item [data-bs-toggle=dropdown].opened::after,
+  .navbar .nav-item [data-bs-toggle=dropdown].show::after,
+  .navbar .nav-item [data-bs-toggle=dropdown][aria-expanded=true]::after {
+    transform: rotate(180deg);
+  }
+}
+.breadcrumb-item + .breadcrumb-item::before {
+  content: "\203A";
+  font-family: inherit;
+  font-weight: 700;
+}

@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+# Espace d'administration : jamais indexé
+Disallow: /admin
+
+# Endpoints techniques Livewire (requêtes POST). On ne bloque PAS le reste de /livewire :
+# les scripts du site doivent rester accessibles aux robots pour le rendu des pages.
+Disallow: /livewire/update
+Disallow: /livewire/upload-file
+Disallow: /livewire/preview-file
+
+Sitemap: https://cndd-benin.org/sitemap.xml
