@@ -6,6 +6,7 @@ namespace App\Livewire\Front\Blog;
 
 use App\Models\Post;
 use App\Models\Category;
+use App\Support\Seo;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Livewire\Attributes\Layout;
@@ -50,6 +51,14 @@ class BlogIndex extends Component
 
         if ($this->category) {
             $query->whereHas('category', fn($q) => $q->where('slug', $this->category));
+
+            // Titre et description propres à la rubrique filtrée (le canonical reste la liste complète).
+            if ($current = Category::where('slug', $this->category)->first()) {
+                app(Seo::class)->set([
+                    'title' => 'Actualités ' . $current->name,
+                    'description' => 'Les actualités de CNDD Bénin dans la rubrique « ' . $current->name . ' » : articles, reportages et comptes rendus de terrain.',
+                ]);
+            }
         }
 
         return view('livewire.front.blog.index', [

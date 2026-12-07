@@ -1,7 +1,7 @@
 <div>
 
     <section class="page-title-layout1 page-title-light bg-overlay text-center">
-      <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" alt=""></div>
+      <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" @imgsize('assets/images/page-titles/banner-page-cndd.webp') @srcset('assets/images/page-titles/banner-page-cndd.webp', '100vw') alt="Forêt béninoise et communautés : bannière de CNDD Bénin" title="Forêt béninoise et communautés : bannière de CNDD Bénin"></div>
       <div class="container">
         <div class="row">
           <div class="col-12 text-center">
@@ -26,7 +26,7 @@
             <div class="post-item">
               <div class="post-img">
                 <div class="post-meta-cat"><span>{{ strtoupper($event->type) }}</span></div>
-                <img src="{{ asset('storage/'.$event->banner) }}" alt="{{ $event->title }}" title="{{ $event->title }}" loading="lazy" decoding="async">
+                <img src="{{ asset('storage/'.$event->banner) }}" @imgsize('storage/'.$event->banner) @srcset('storage/'.$event->banner, '(max-width: 576px) 100vw, (max-width: 992px) 50vw, 400px') alt="{{ $event->title }}" title="{{ $event->title }}" loading="lazy" decoding="async">
               </div>
               <div class="post-body">
                 <h2 class="post-title">

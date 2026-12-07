@@ -65,7 +65,7 @@ Route::get('/newsletter/desinscription/{token}', [\App\Http\Controllers\Front\Ne
 Route::post('/newsletter/desinscription/{token}', [\App\Http\Controllers\Front\NewsletterUnsubscribeController::class, 'confirm'])
     ->middleware(['signed', 'throttle:10,1'])->name('front.newsletter.unsubscribe.confirm');
 
-Route::name('front.')->group(function () {
+Route::name('front.')->middleware(\App\Http\Middleware\AllowBackForwardCache::class)->group(function () {
     
     // Pages Principales
     Route::get('/', Home::class)->name('home');

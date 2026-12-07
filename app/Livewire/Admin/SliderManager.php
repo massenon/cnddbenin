@@ -95,7 +95,7 @@ class SliderManager extends Component
                 if ($this->existingImage) {
                     Storage::disk('public')->delete($this->existingImage);
                 }
-                $imagePath = $this->image->store('sliders', 'public'); 
+                $imagePath = app(\App\Support\ImageOptimizer::class)->store($this->image, 'sliders', 1920); 
             }
 
                         $data = [

@@ -101,7 +101,7 @@ class PostManager extends Component
         $path = $this->existingImage;
         if ($this->image) {
             if ($this->existingImage) Storage::disk('public')->delete($this->existingImage);
-            $path = $this->image->store('blog', 'public');
+            $path = app(\App\Support\ImageOptimizer::class)->store($this->image, 'blog', 1400);
         }
 
         // La date de publication n'est fixée qu'au premier passage à « publié » (elle ne bouge plus ensuite).

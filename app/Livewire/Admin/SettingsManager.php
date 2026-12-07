@@ -111,14 +111,14 @@ class SettingsManager extends Component
 
         if ($this->logo) {
             if($this->existingLogo) Storage::disk('public')->delete($this->existingLogo);
-            $path = $this->logo->store('settings', 'public');
+            $path = app(\App\Support\ImageOptimizer::class)->store($this->logo, 'settings', 800);
             Setting::updateOrCreate(['key' => 'logo'], ['value' => $path]);
             $this->existingLogo = $path;
         }
 
         if ($this->favicon) {
             if($this->existingFavicon) Storage::disk('public')->delete($this->existingFavicon);
-            $path = $this->favicon->store('settings', 'public');
+            $path = app(\App\Support\ImageOptimizer::class)->store($this->favicon, 'settings', 512);
             Setting::updateOrCreate(['key' => 'favicon'], ['value' => $path]);
             $this->existingFavicon = $path;
         }

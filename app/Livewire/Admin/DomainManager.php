@@ -77,7 +77,7 @@ class DomainManager extends Component
         $imagePath = $this->existingImage;
         if ($this->image) {
             if ($this->existingImage) Storage::disk('public')->delete($this->existingImage);
-            $imagePath = $this->image->store('domains', 'public');
+            $imagePath = app(\App\Support\ImageOptimizer::class)->store($this->image, 'domains', 1200);
         }
 
         InterventionDomain::updateOrCreate(['id' => $this->domainId], [

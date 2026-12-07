@@ -27,6 +27,14 @@ class DomainShow extends Component
             'title' => $this->domain->title,
             'description' => Seo::excerpt($this->domain->description, 155),
             'image' => $this->domain->image,
+        ])->schema([
+            // Schema.org « Service » : domaine d'intervention proposé par l'ONG.
+            '@type' => 'Service',
+            'name' => $this->domain->title,
+            'description' => Seo::excerpt($this->domain->description, 300),
+            'url' => url()->current(),
+            'areaServed' => ['@type' => 'Country', 'name' => 'Bénin'],
+            'provider' => Seo::organizationReference(),
         ]);
 
         return view('livewire.front.domains.show', [

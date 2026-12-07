@@ -137,13 +137,13 @@ class ProjectManager extends Component
         $thumbnailPath = $this->existingThumbnail;
         if ($this->thumbnail) {
             if ($this->existingThumbnail) Storage::disk('public')->delete($this->existingThumbnail);
-            $thumbnailPath = $this->thumbnail->store('projects/thumbs', 'public');
+            $thumbnailPath = app(\App\Support\ImageOptimizer::class)->store($this->thumbnail, 'projects/thumbs', 1000);
         }
 
         $galleryPaths = $this->existingGallery;
         if ($this->new_gallery) {
             foreach ($this->new_gallery as $photo) {
-                $galleryPaths[] = $photo->store('projects/gallery', 'public');
+                $galleryPaths[] = app(\App\Support\ImageOptimizer::class)->store($photo, 'projects/gallery', 1600);
             }
         }
 

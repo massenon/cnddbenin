@@ -77,7 +77,7 @@ class LegalPagesSeeder extends Seeder
                     'title' => $page['title'],
                     'content' => $page['content'],
                     'is_active' => true,
-                    'banner_image' => 'pages/banner-page-cndd.jpeg'
+                    'banner_image' => null
                 ]
             );
         }

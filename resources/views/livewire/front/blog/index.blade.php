@@ -2,7 +2,7 @@
 
     <!-- Page Title -->
     <section class="page-title-layout3 page-title-light bg-overlay">
-      <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" alt=""></div>
+      <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" @imgsize('assets/images/page-titles/banner-page-cndd.webp') @srcset('assets/images/page-titles/banner-page-cndd.webp', '100vw') alt="Forêt béninoise et communautés : bannière de CNDD Bénin" title="Forêt béninoise et communautés : bannière de CNDD Bénin"></div>
       <div class="container">
         <div class="row">
           <div class="col-12 text-center">
@@ -54,7 +54,7 @@
                   <a href="{{ route('front.blog.index', ['category' => $post->category->slug]) }}">{{ $post->category->name }}</a>
                 </div>
                 <a href="{{ route('front.blog.show', $post->slug) }}">
-                  <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}" title="{{ $post->title }}" loading="lazy" decoding="async">
+                  <img src="{{ asset('storage/' . $post->image) }}" @imgsize('storage/'.$post->image) @srcset('storage/'.$post->image, '(max-width: 576px) 100vw, (max-width: 992px) 50vw, 400px') alt="{{ $post->title }}" title="{{ $post->title }}" loading="lazy" decoding="async">
                 </a>
                 <a href="{{ route('front.blog.show', $post->slug) }}" class="btn btn-primary btn-more">
                   <span>Lire la suite</span><i class="icon-arrow-right-up" aria-hidden="true"></i>

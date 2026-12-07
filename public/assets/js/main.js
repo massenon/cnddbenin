@@ -12,7 +12,7 @@
     01- Utilitaires (mouvement réduit)
     02- Menu mobile (burger) et sous-menus
     03- Barre sticky + bouton « Retour en haut » (un seul écouteur de scroll)
-    04- Images de fond (.bg-img)
+    04- Images de fond (.bg-img) : gérées en CSS
     05- « Voir plus » de la galerie
     06- Effet de rotation des flèches au survol
     07- Bannières du processus (IntersectionObserver)
@@ -216,47 +216,10 @@ $(function () {
     });
 
     /*==========   04- Images de fond (.bg-img)   ==========*/
-    // La conversion <div class="bg-img"><img></div> -> background-image du parent est idempotente
-    // (seuls les .bg-img qui contiennent encore un <img> sont traités) et rejouée après chaque
-    // mise à jour Livewire : le morph de Livewire réinjecte le HTML serveur (avec l'<img>) et retire
-    // le style/la classe posés ici, ce qui cassait les bannières après pagination, envoi de formulaire, etc.
-    // Sans JavaScript, l'<img> reste affichée normalement (repli visible).
-    function applyBgImages() {
-        $('.bg-img').has('> img').each(function () {
-            var $img = $(this).children('img').first();
-            var imgSrc = $img.attr('src');
-            if (!imgSrc) {
-                return;
-            }
-            $(this).parent().css({
-                'background-image': 'url("' + imgSrc + '")',
-                'background-size': 'cover',
-                'background-position': 'center',
-            });
-            $(this).parent().addClass('bg-img');
-            if ($(this).hasClass('background-size-auto')) {
-                $(this).parent().addClass('background-size-auto');
-            }
-            $(this).remove();
-        });
-    }
-    window.cnddApplyBgImages = applyBgImages;
-    applyBgImages();
-
-    // Rejoue la conversion après chaque morph Livewire (avec repli si Livewire n'est pas encore défini).
-    function hookLivewireBgImages() {
-        if (window.Livewire && typeof window.Livewire.hook === 'function') {
-            window.Livewire.hook('morphed', function () {
-                applyBgImages();
-            });
-        }
-    }
-    if (window.Livewire) {
-        hookLivewireBgImages();
-    } else {
-        document.addEventListener('livewire:init', hookLivewireBgImages);
-    }
-    document.addEventListener('livewire:navigated', applyBgImages);
+    // Plus de conversion en JavaScript : <div class="bg-img"><img></div> est mis en page par le CSS seul
+    // (a11y.css : l'<img> couvre son parent avec object-fit). L'image reste donc une vraie balise <img>
+    // avec alt et title (accessibilité, Google Images), découverte dès le HTML (LCP), sans décalage de
+    // mise en page ni image « perdue » après une mise à jour Livewire.
 
     /*==========   06- Rotation des flèches au survol   ==========*/
     $('.icon-arrow-right-up').parent().hover(

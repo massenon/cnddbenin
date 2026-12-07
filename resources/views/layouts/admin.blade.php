@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex,nofollow">
     <title>{{ $title ?? '' }} @yield('title') | CNDD ONG</title>
 
-    <link rel="icon" type="image/png" href="{{ asset('admin_assets/assets/images/favicon.png') }}">
+    @include('partials.favicons')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">

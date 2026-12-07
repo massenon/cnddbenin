@@ -93,7 +93,7 @@ class ProfileManager extends Component
             $photoPath = $this->existingPhoto;
             if ($this->photo) {
                 if ($this->existingPhoto) Storage::disk('public')->delete($this->existingPhoto);
-                $photoPath = $this->photo->store('employees', 'public');
+                $photoPath = app(\App\Support\ImageOptimizer::class)->store($this->photo, 'employees', 700);
             }
 
             $member->update([

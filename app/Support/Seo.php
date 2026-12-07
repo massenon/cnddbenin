@@ -199,8 +199,12 @@ final class Seo
             // Suffixe court (« CNDD Bénin ») pour garder des titres lisibles (< 60 caractères) :
             // le nom complet de l'ONG reste utilisé dans og:site_name et le JSON-LD.
             $brand = preg_match('/\(([^)]{2,12})\)/u', $siteName, $m) ? trim($m[1]) . ' Bénin' : $siteName;
-            $full = $title === $siteName ? $title . $suffix : $title . $suffix . ' | ' . $brand;
             $shortTitle = $title . $suffix;
+            // Balise <title> limitée à 60 caractères (affichage complet dans les résultats Google) :
+            // le titre long reste entier dans le <h1>, og:title et le JSON-LD.
+            $room = max(20, 60 - mb_strlen($suffix . ' | ' . $brand));
+            $titleTag = $title === $siteName ? $title : Str::limit($title, $room, '…', true);
+            $full = $title === $siteName ? $title . $suffix : $titleTag . $suffix . ' | ' . $brand;
         } else {
             $shortTitle = $full;
         }

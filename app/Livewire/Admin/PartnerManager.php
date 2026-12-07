@@ -57,7 +57,7 @@ class PartnerManager extends Component
         $logoPath = $this->existingLogo;
         if ($this->logo) {
             if ($this->existingLogo) Storage::disk('public')->delete($this->existingLogo);
-            $logoPath = $this->logo->store('partners', 'public');
+            $logoPath = app(\App\Support\ImageOptimizer::class)->store($this->logo, 'partners', 600);
         }
 
         Partner::updateOrCreate(['id' => $this->partnerId], [

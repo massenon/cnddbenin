@@ -1,7 +1,7 @@
 <div>
 
     <section class="page-title-layout1 page-title-light text-center bg-overlay">
-      <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" alt=""></div>
+      <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" @imgsize('assets/images/page-titles/banner-page-cndd.webp') @srcset('assets/images/page-titles/banner-page-cndd.webp', '100vw') alt="Forêt béninoise et communautés : bannière de CNDD Bénin" title="Forêt béninoise et communautés : bannière de CNDD Bénin"></div>
       <div class="container">
         <div class="row">
           <div class="col-12 text-center">
@@ -30,7 +30,7 @@
               <a class="popup-gallery-item" href="{{ asset('storage/' . $imagePath) }}" aria-label="Agrandir la photo n°{{ $allImages->firstItem() + $index }} de la médiathèque">
                 <i class="fas fa-plus" aria-hidden="true"></i>
               </a>
-              <img src="{{ asset('storage/' . $imagePath) }}" alt="Photo n°{{ $allImages->firstItem() + $index }} de la médiathèque CNDD : action de terrain au Bénin" title="Photo n°{{ $allImages->firstItem() + $index }} de la médiathèque CNDD" loading="lazy" width="400" height="300" decoding="async">
+              <img src="{{ asset('storage/' . $imagePath) }}" @imgsize('storage/'.$imagePath) @srcset('storage/'.$imagePath, '(max-width: 576px) 100vw, (max-width: 992px) 50vw, 400px') alt="Photo n°{{ $allImages->firstItem() + $index }} de la médiathèque CNDD : action de terrain au Bénin" title="Photo n°{{ $allImages->firstItem() + $index }} de la médiathèque CNDD" loading="lazy" width="400" height="300" decoding="async">
             </div>
           </div>
           @empty

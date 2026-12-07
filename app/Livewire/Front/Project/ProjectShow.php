@@ -39,7 +39,16 @@ class ProjectShow extends Component
             'title' => $this->project->title,
             'description' => Seo::excerpt($this->project->description, 155),
             'image' => $this->project->thumbnail,
-        ]);
+        ])->schema(array_filter([
+            // Schema.org « Project » : projet mené par l'ONG (seuls les champs renseignés sont publiés).
+            '@type' => 'Project',
+            'name' => $this->project->title,
+            'description' => Seo::excerpt($this->project->description, 300),
+            'url' => url()->current(),
+            'startDate' => $this->project->start_date?->toDateString(),
+            'endDate' => $this->project->end_date?->toDateString(),
+            'parentOrganization' => Seo::organizationReference(),
+        ]));
 
         return view('livewire.front.projects.show')
             ->title($this->project->title);

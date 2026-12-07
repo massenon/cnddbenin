@@ -1,7 +1,7 @@
 <div>
     <!-- Page Title -->
     <section class="page-title-layout1 page-title-light text-center bg-overlay">
-      <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" alt=""></div>
+      <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" @imgsize('assets/images/page-titles/banner-page-cndd.webp') @srcset('assets/images/page-titles/banner-page-cndd.webp', '100vw') alt="Forêt béninoise et communautés : bannière de CNDD Bénin" title="Forêt béninoise et communautés : bannière de CNDD Bénin"></div>
       <div class="container">
         <div class="row">
           <div class="col-12 text-center">
@@ -34,10 +34,10 @@
                 <div class="client border rounded p-4 text-center h-100 d-flex align-items-center justify-content-center bg-white shadow-xs">
                     @if(!empty($partner->link))
                     <a href="{{ $partner->link }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $partner->name }} (site web, nouvel onglet)">
-                        <img src="{{ asset('storage/'.$partner->logo) }}" alt="{{ $partner->name }}" title="{{ $partner->name }}" style="max-height: 80px; width: auto;" loading="lazy" decoding="async">
+                        <img src="{{ asset('storage/'.$partner->logo) }}" @imgsize('storage/'.$partner->logo) @srcset('storage/'.$partner->logo, '160px') alt="{{ $partner->name }}" title="{{ $partner->name }}" style="max-height: 80px; width: auto;" loading="lazy" decoding="async">
                     </a>
                     @else
-                        <img src="{{ asset('storage/'.$partner->logo) }}" alt="{{ $partner->name }}" title="{{ $partner->name }}" style="max-height: 80px; width: auto;" loading="lazy" decoding="async">
+                        <img src="{{ asset('storage/'.$partner->logo) }}" @imgsize('storage/'.$partner->logo) @srcset('storage/'.$partner->logo, '160px') alt="{{ $partner->name }}" title="{{ $partner->name }}" style="max-height: 80px; width: auto;" loading="lazy" decoding="async">
                     @endif
                 </div>
             </div>
@@ -55,7 +55,7 @@
           <div class="col-sm-12 col-md-3 col-lg-4 col-xl-6">
             <div class="banner-img h-100">
               <!-- Recommandation : Utilisez une belle photo de l'équipe avec les communautés ou d'un reboisement -->
-              <div class="bg-img"><img src="{{ asset('assets/images/banners/planting_kids.webp') }}" alt="Action terrain CNDD" title="Action terrain CNDD"></div>
+              <div class="bg-img"><img src="{{ asset('assets/images/banners/planting_kids.webp') }}" @imgsize('assets/images/banners/planting_kids.webp') @srcset('assets/images/banners/planting_kids.webp', '(max-width: 768px) 100vw, 50vw') alt="Action terrain CNDD" title="Action terrain CNDD"></div>
             </div>
           </div><!-- /.col-xl-6 -->
           <div class="col-sm-12 col-md-9 col-lg-8 col-xl-6">

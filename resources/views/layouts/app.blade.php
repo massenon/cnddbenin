@@ -14,13 +14,7 @@
     
     {{-- SEO : title, description, canonical, Open Graph, Twitter Card, JSON-LD (voir App\Support\Seo) --}}
     @include('partials.front.seo', ['livewireTitle' => $title ?? null, 'defaultKeywords' => $defaultKeywords])
-
-    <!-- Favicon Dynamique -->
-    @if(!empty($settings['favicon']))
-        <link rel="icon" type="image/png" href="{{ asset('storage/' . $settings['favicon']) }}">
-    @else
-        <link rel="icon" type="image/png" href="{{ asset('assets/images/favicon/favicon.png') }}">
-    @endif
+    @include('partials.favicons')
 
     <!-- Google Analytics (Global Site Tag) -->
     @if(!empty($settings['google_analytics_id']))

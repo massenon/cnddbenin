@@ -106,7 +106,7 @@ class WorkshopManager extends Component
         $gallery = $this->existing_gallery;
         if ($this->new_photos) {
             foreach ($this->new_photos as $photo) {
-                $gallery[] = $photo->store('workshops/gallery', 'public');
+                $gallery[] = app(\App\Support\ImageOptimizer::class)->store($photo, 'workshops/gallery', 1600);
             }
         }
 

@@ -66,7 +66,7 @@ class TestimonialManager extends Component
         $path = $this->existingPhoto;
         if ($this->photo) {
             if ($this->existingPhoto) Storage::disk('public')->delete($this->existingPhoto);
-            $path = $this->photo->store('testimonials', 'public');
+            $path = app(\App\Support\ImageOptimizer::class)->store($this->photo, 'testimonials', 500);
         }
 
         Testimonial::updateOrCreate(['id' => $this->testimonialId], [

@@ -4,7 +4,7 @@
     Titre de la page (Optionnel, conservé pour l'esthétique)
 =========================== -->
 <section class="page-title page-title-layout5">
-    <div class="bg-img"><img src="{{ $domain->image_url }}" alt=""></div>
+    <div class="bg-img"><img src="{{ $domain->image_url }}" @imgsize($domain->image_url) alt="{{ $domain->title }} : CNDD Bénin" title="{{ $domain->title }}"></div>
     <div class="container">
         <nav aria-label="Fil d'Ariane">
             <ol class="breadcrumb mb-20">
@@ -65,7 +65,7 @@
           
           <!-- Image principale du domaine (remplace la vidéo du modèle) -->
           <div class="video-banner mb-50 mt-30 rounded-3 overflow-hidden shadow-sm">
-            <img src="{{ $domain->image_url }}" alt="{{ $domain->title }}" title="{{ $domain->title }}" class="w-100" style="object-fit: cover; max-height: 400px;" loading="lazy" decoding="async">
+            <img src="{{ $domain->image_url }}" @imgsize($domain->image_url) alt="{{ $domain->title }}" title="{{ $domain->title }}" class="w-100" style="object-fit: cover; max-height: 400px;" loading="lazy" decoding="async">
           </div><!-- /.video-banner -->
         </div><!-- /.text-block -->
 
@@ -77,7 +77,7 @@
           <div class="gallery-item">
             <div class="gallery-img">
               <a class="popup-gallery-item" href="{{ asset('storage/'.$img) }}"><i class="fas fa-plus" aria-hidden="true"></i></a>
-              <img src="{{ asset('storage/'.$img) }}" alt="gallery img" title="gallery img" loading="lazy" decoding="async">
+              <img src="{{ asset('storage/'.$img) }}" @imgsize('storage/'.$img) @srcset('storage/'.$img, '(max-width: 576px) 100vw, (max-width: 992px) 50vw, 400px') alt="gallery img" title="gallery img" loading="lazy" decoding="async">
             </div>
           </div>
           @endforeach
@@ -142,6 +142,7 @@
           </div><!-- /.col-md-6 -->
         </div><!-- /.row -->
 
+        @include('partials.front.related-links', ['links' => \App\Support\InternalLinks::forDomain($domain)])
       </div><!-- /.col-lg-8 -->
     </div><!-- /.row -->
   </div><!-- /.container -->

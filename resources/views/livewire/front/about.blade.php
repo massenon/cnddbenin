@@ -1,7 +1,7 @@
 <div>
     
     <section class="page-title-layout1 page-title-light text-center bg-overlay">
-      <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" alt=""></div>
+      <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" @imgsize('assets/images/page-titles/banner-page-cndd.webp') @srcset('assets/images/page-titles/banner-page-cndd.webp', '100vw') alt="Forêt béninoise et communautés : bannière de CNDD Bénin" title="Forêt béninoise et communautés : bannière de CNDD Bénin"></div>
       <div class="container">
         <div class="row">
           <div class="col-12 text-center">
@@ -38,7 +38,7 @@
               <h2 class="heading-title mb-50">Agir aux côtés des communautés pour un avenir durable au Bénin.</h2>
             </div>
             <div class="about-img">
-              <img src="{{ asset('assets/images/about/apropros-cndd.webp') }}" alt="Mission CNDD" title="Mission CNDD" class="w-100" loading="lazy" decoding="async" width="1280" height="960">
+              <img src="{{ asset('assets/images/about/apropros-cndd.webp') }}" @srcset('assets/images/about/apropros-cndd.webp', '(max-width: 768px) 100vw, 50vw') alt="Mission CNDD" title="Mission CNDD" class="w-100" loading="lazy" decoding="async" width="1280" height="960">
               <div class="about-banner">
                 <h3 class="banner-text mb-0">Un engagement concret pour la biodiversité et la sécurité alimentaire.</h3>
               </div>
@@ -126,7 +126,7 @@
           </div>
           <div class="col-sm-12 col-md-12 col-lg-12 col-xl-6">
             <div class="banner-img">
-              <img src="{{ asset('assets/images/banners/community_dialogue.webp') }}" alt="Engagement Communautaire CNDD" title="Engagement Communautaire CNDD" class="w-100" loading="lazy" decoding="async" width="960" height="1280">
+              <img src="{{ asset('assets/images/banners/community_dialogue.webp') }}" @srcset('assets/images/banners/community_dialogue.webp', '(max-width: 768px) 100vw, 50vw') alt="Engagement Communautaire CNDD" title="Engagement Communautaire CNDD" class="w-100" loading="lazy" decoding="async" width="960" height="1280">
             </div>
           </div>
         </div>
@@ -150,7 +150,7 @@
           <!-- Item 1 -->
           <div class="pricing-item d-flex">
             <div class="pricing-img">
-              <div class="bg-img"><img src="{{ asset('assets/images/banners/agro-cndd.webp') }}" alt="Agriculture durable : techniques agroécologiques" title="Agriculture durable : techniques agroécologiques"></div>
+              <div class="bg-img"><img src="{{ asset('assets/images/banners/agro-cndd.webp') }}" @imgsize('assets/images/banners/agro-cndd.webp') @srcset('assets/images/banners/agro-cndd.webp', '(max-width: 768px) 100vw, 50vw') alt="Agriculture durable : techniques agroécologiques" title="Agriculture durable : techniques agroécologiques"></div>
             </div>
             <div class="pricing-widget">
               <div class="pricing-body">
@@ -167,7 +167,7 @@
           <!-- Item 2 -->
           <div class="pricing-item d-flex">
             <div class="pricing-img">
-              <div class="bg-img"><img src="{{ asset('assets/images/banners/eco-cndd.webp') }}" alt="Préservation de l'environnement et de la faune" title="Préservation de l'environnement et de la faune"></div>
+              <div class="bg-img"><img src="{{ asset('assets/images/banners/eco-cndd.webp') }}" @imgsize('assets/images/banners/eco-cndd.webp') @srcset('assets/images/banners/eco-cndd.webp', '(max-width: 768px) 100vw, 50vw') alt="Préservation de l'environnement et de la faune" title="Préservation de l'environnement et de la faune"></div>
             </div>
             <div class="pricing-widget">
               <div class="pricing-body">

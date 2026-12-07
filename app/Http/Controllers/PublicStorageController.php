@@ -47,6 +47,6 @@ class PublicStorageController extends Controller
         // Le fichier résolu doit rester dans storage/app/public.
         abort_unless($file && is_file($file) && str_starts_with($file, $root . DIRECTORY_SEPARATOR), 404);
 
-        return response()->file($file, ['Cache-Control' => 'public, max-age=86400']);
+        return response()->file($file, ['Cache-Control' => 'public, max-age=2592000']);
     }
 }

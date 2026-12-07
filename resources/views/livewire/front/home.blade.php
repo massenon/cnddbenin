@@ -1,7 +1,11 @@
 <div>
     {{-- Précharge l'image du premier slide (LCP) : sans cela elle n'est découverte qu'après l'exécution de main.js (conversion en fond CSS). --}}
     @push('head')
-        <link rel="preload" as="image" href="{{ isset($sliders[0]) ? asset('storage/'.$sliders[0]->image) : asset('assets/images/page-titles/banner-page-cndd.webp') }}" fetchpriority="high">
+        @php
+            $lcpPath = isset($sliders[0]) ? 'storage/'.$sliders[0]->image : 'assets/images/page-titles/banner-page-cndd.webp';
+            $lcpSet = \App\Support\ImageInfo::srcsetValue($lcpPath);
+        @endphp
+        <link rel="preload" as="image" href="{{ asset($lcpPath) }}" @if($lcpSet) imagesrcset="{{ $lcpSet }}" imagesizes="100vw" @endif fetchpriority="high">
     @endpush
 
     <!-- ============================
@@ -15,7 +19,7 @@
         data-slick='{"slidesToShow": 1,"autoplay": true, "arrows": true, "dots": true, "speed": 700,"fade": true,"cssEase": "linear"}'>
         @forelse($sliders as $slide)
         <div class="slide-item bg-overlay align-v-h">
-          <div class="bg-img"><img src="{{ asset('storage/'.$slide->image) }}" alt="" @if($loop->first) fetchpriority="high" @endif></div>
+          <div class="bg-img"><img src="{{ asset('storage/'.$slide->image) }}" @imgsize('storage/'.$slide->image) @srcset('storage/'.$slide->image, '100vw') alt="{{ $slide->title }}" title="{{ $slide->title }}" decoding="async" @if($loop->first) fetchpriority="high" @else fetchpriority="low" @endif></div>
           <div class="container">
             <div class="row align-items-center">
               <div class="col-12 col-xl-7">
@@ -44,7 +48,7 @@
         @empty
         {{-- Aucune diapositive en base : slide par défaut (le <h1> de la page reste présent). --}}
         <div class="slide-item bg-overlay align-v-h">
-          <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" alt="" fetchpriority="high"></div>
+          <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" @imgsize('assets/images/page-titles/banner-page-cndd.webp') @srcset('assets/images/page-titles/banner-page-cndd.webp', '100vw') alt="Forêt béninoise et communautés : bannière de CNDD Bénin" title="Forêt béninoise et communautés : bannière de CNDD Bénin" fetchpriority="high"></div>
           <div class="container">
             <div class="row align-items-center">
               <div class="col-12 col-xl-7">
@@ -92,7 +96,7 @@
               </div><!-- /.col-12 -->
               <div class="col-sm-12 col-md-12 col-lg-6 col-xl-7">
                 <div class="about-img">
-                  <img src="{{ asset('assets/images/about/cnndd-ong-apropos.webp') }}" alt="Communauté CNDD" title="Communauté CNDD" class="w-100" loading="lazy" decoding="async" width="550" height="650">
+                  <img src="{{ asset('assets/images/about/cnndd-ong-apropos.webp') }}" @srcset('assets/images/about/cnndd-ong-apropos.webp', '(max-width: 768px) 100vw, 50vw') alt="Communauté CNDD" title="Communauté CNDD" class="w-100" loading="lazy" decoding="async" width="550" height="650">
                   <div class="banner-statistics">
                     <h3 class="statistics-title">Notre engagement sur le terrain</h3>
                     <p class="statistics-desc">Nous plaçons les femmes, les jeunes et les groupes vulnérables au centre de chaque projet de préservation.
@@ -119,7 +123,7 @@
         Domaines d'Intervention
     =========================== -->
     <section class="services-layout6 services-carousel services-carousel-wide bg-overlay bg-overlay-primary-200-gradient pb-90 overflow-x-hidden">
-      <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/actions_cndd.webp') }}" alt=""></div>
+      <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/actions_cndd.webp') }}" @imgsize('assets/images/backgrounds/actions_cndd.webp') @srcset('assets/images/backgrounds/actions_cndd.webp', '100vw') alt="Actions de terrain de CNDD Bénin pour la nature et les communautés" title="Actions de terrain de CNDD Bénin pour la nature et les communautés"></div>
       <div class="container" style="margin-top: -90px;">
         <div class="row">
           <div class="col-sm-12 col-md-12 col-lg-12 col-xl-6 offset-xl-3">
@@ -171,7 +175,7 @@
     <div class="row">
       <div class="col-sm-12 col-md-12 col-lg-7 col-xl-6 order-2 order-xl-1">
         <div class="banner-img">
-          <img src="{{ asset('assets/images/banners/projet_cnnd.webp') }}" alt="Projet forêt Hlanzoun" title="Projet forêt Hlanzoun" loading="lazy" decoding="async" width="810" height="1080">
+          <img src="{{ asset('assets/images/banners/projet_cnnd.webp') }}" @srcset('assets/images/banners/projet_cnnd.webp', '(max-width: 768px) 100vw, 50vw') alt="Projet forêt Hlanzoun" title="Projet forêt Hlanzoun" loading="lazy" decoding="async" width="810" height="1080">
           <div class="banner-statistics">
             <h3 class="statistics-title">Implication Communautaire</h3>
             <p class="statistics-desc">Nos projets en cours dans la forêt marécageuse d'Hlanzoun s'appuient sur une collaboration étroite avec les populations riveraines.
@@ -223,7 +227,7 @@
           data-carousel-label="Logos de nos partenaires" data-slick='{"slidesToShow": 6, "arrows": false, "dots": false, "autoplay": true,"autoplaySpeed": 2000, "infinite": true, "responsive": [ {"breakpoint": 992, "settings": {"slidesToShow": 3}}, {"breakpoint": 767, "settings": {"slidesToShow": 2}}, {"breakpoint": 480, "settings": {"slidesToShow": 2}}]}'>
           @foreach(\App\Models\Partner::all() as $partner)
           <div class="client">
-            <img src="{{ asset('storage/'.$partner->logo) }}" alt="{{ $partner->name }}" title="{{ $partner->name }}" loading="lazy" decoding="async">
+            <img src="{{ asset('storage/'.$partner->logo) }}" @imgsize('storage/'.$partner->logo) @srcset('storage/'.$partner->logo, '160px') alt="{{ $partner->name }}" title="{{ $partner->name }}" loading="lazy" decoding="async">
           </div><!-- /.client -->
           @endforeach
         </div><!-- /.carousel -->
@@ -234,7 +238,7 @@
 
 
 <section class="services-layout9 services-carousel services-carousel-wide bg-overlay bg-overlay-primary-200-gradient section-with-space-start overflow-x-hidden pt-130">
-  <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/actions_cndd.webp') }}" alt=""></div>
+  <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/actions_cndd.webp') }}" @imgsize('assets/images/backgrounds/actions_cndd.webp') @srcset('assets/images/backgrounds/actions_cndd.webp', '100vw') alt="Actions de terrain de CNDD Bénin pour la nature et les communautés" title="Actions de terrain de CNDD Bénin pour la nature et les communautés"></div>
   <div class="container-fluid">
     <div class="row">
       <div class="col-sm-12 col-md-12 col-lg-4 col-xl-4">
@@ -257,7 +261,7 @@
           <!-- Projet Item -->
           <div class="service-item">
             <div class="service-img">
-              <img src="{{ asset('storage/'.$project->thumbnail) }}" alt="{{ $project->title }}" title="{{ $project->title }}" loading="lazy" decoding="async">
+              <img src="{{ asset('storage/'.$project->thumbnail) }}" @imgsize('storage/'.$project->thumbnail) @srcset('storage/'.$project->thumbnail, '(max-width: 576px) 100vw, (max-width: 992px) 50vw, 400px') alt="{{ $project->title }}" title="{{ $project->title }}" loading="lazy" decoding="async">
             </div><!-- /.service-img -->
             <div class="service-body mb-3" style="margin-top: 20px;">
               <h3 class="service-title">
@@ -278,7 +282,7 @@
     </div><!-- /.row -->
   </div><!-- /.container-fluid -->
   <div class="section-secondary-bg bg-overlay bg-overlay-primary-gradient">
-    <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/projects_cndd.webp') }}" alt=""></div>
+    <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/projects_cndd.webp') }}" @imgsize('assets/images/backgrounds/projects_cndd.webp') @srcset('assets/images/backgrounds/projects_cndd.webp', '100vw') alt="Projets de conservation et de développement durable de CNDD Bénin" title="Projets de conservation et de développement durable de CNDD Bénin"></div>
   </div><!-- /.section-secondary-bg -->
 </section>
 
@@ -307,7 +311,7 @@
             <div class="post-meta-cat">
               <span>{{ $event->type }}</span>
             </div>
-              <img src="{{ asset('storage/'.$event->banner) }}" alt="{{ $event->title }} - Communautés Nature & Développement Durable CNDD" title="{{ $event->title }} - Communautés Nature & Développement Durable CNDD" loading="lazy" decoding="async">
+              <img src="{{ asset('storage/'.$event->banner) }}" @imgsize('storage/'.$event->banner) @srcset('storage/'.$event->banner, '(max-width: 576px) 100vw, (max-width: 992px) 50vw, 400px') alt="{{ $event->title }} - Communautés Nature & Développement Durable CNDD" title="{{ $event->title }} - Communautés Nature & Développement Durable CNDD" loading="lazy" decoding="async">
           </div>
           <div class="post-body">
             <h3 class="post-title">{{ $event->title }}</h3>
@@ -334,18 +338,18 @@
         <div class="work-process-banner-wrap sticky-top">
           <!-- Image 1 & 2 (Liées à l'étape 1) : Éducation et enfants -->
           <div class="work-process-banner active" data-target="1">
-            <img src="{{ asset('assets/images/banners/planting_kids.webp') }}" class="image" alt="Éducation environnementale" title="Éducation environnementale" loading="lazy" decoding="async" width="720" height="1280">
+            <img src="{{ asset('assets/images/banners/planting_kids.webp') }}" @srcset('assets/images/banners/planting_kids.webp', '(max-width: 768px) 100vw, 50vw') class="image" alt="Éducation environnementale" title="Éducation environnementale" loading="lazy" decoding="async" width="720" height="1280">
           </div>
           <!-- Image 3, 4 & 5 (Liées à l'étape 2) : Pose de caméras en forêt -->
           <div class="work-process-banner" data-target="2">
-            <img src="{{ asset('assets/images/banners/research_field.webp') }}" class="image" alt="Suivi scientifique par caméra" title="Suivi scientifique par caméra" loading="lazy" decoding="async" width="810" height="1080">
+            <img src="{{ asset('assets/images/banners/research_field.webp') }}" @srcset('assets/images/banners/research_field.webp', '(max-width: 768px) 100vw, 50vw') class="image" alt="Suivi scientifique par caméra" title="Suivi scientifique par caméra" loading="lazy" decoding="async" width="810" height="1080">
           </div>
           <!-- images représentatives de l'ONG (Liées aux étapes 3 et 4) -->
           <div class="work-process-banner" data-target="3">
-            <img src="{{ asset('assets/images/banners/community_dialogue.webp') }}" class="image" alt="Dialogue communautaire et genre" title="Dialogue communautaire et genre" loading="lazy" decoding="async" width="960" height="1280">
+            <img src="{{ asset('assets/images/banners/community_dialogue.webp') }}" @srcset('assets/images/banners/community_dialogue.webp', '(max-width: 768px) 100vw, 50vw') class="image" alt="Dialogue communautaire et genre" title="Dialogue communautaire et genre" loading="lazy" decoding="async" width="960" height="1280">
           </div>
           <div class="work-process-banner" data-target="4">
-            <img src="{{ asset('assets/images/banners/restoration_result.webp') }}" class="image" alt="Agriculture durable et résilience" title="Agriculture durable et résilience" loading="lazy" decoding="async" width="810" height="1080">
+            <img src="{{ asset('assets/images/banners/restoration_result.webp') }}" @srcset('assets/images/banners/restoration_result.webp', '(max-width: 768px) 100vw, 50vw') class="image" alt="Agriculture durable et résilience" title="Agriculture durable et résilience" loading="lazy" decoding="async" width="810" height="1080">
           </div>
         </div>
       </div>
@@ -436,7 +440,7 @@
       @if($featured)
       <div class="col-sm-12 col-md-12 col-lg-12 col-xl-7">
         <div class="post-item featured-post">
-          <div class="bg-img"><img src="{{ asset('storage/'.$featured->image) }}" alt="{{ $featured->title }}" title="{{ $featured->title }}"></div>
+          <div class="bg-img"><img src="{{ asset('storage/'.$featured->image) }}" @imgsize('storage/'.$featured->image) @srcset('storage/'.$featured->image, '(max-width: 576px) 100vw, (max-width: 992px) 50vw, 400px') alt="{{ $featured->title }}" title="{{ $featured->title }}"></div>
           <div class="post-body">
             <div class="post-meta-cat">
               <a href="{{ route('front.blog.index', ['category' => $featured->category->slug]) }}">{{ $featured->category->name }}</a>
@@ -486,7 +490,7 @@
 
 <section class="work-process-layout2 section-with-space-start pt-140 pb-0 bg-overlay">
   <!-- Recommandation : Utilisez ici une photo de la foule d'enfants sous l'arbre comme fond -->
-  <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/process_cndd.webp') }}" alt="Éducation Environnementale Bénin" title="Éducation Environnementale Bénin"></div>
+  <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/process_cndd.webp') }}" @imgsize('assets/images/backgrounds/process_cndd.webp') @srcset('assets/images/backgrounds/process_cndd.webp', '100vw') alt="Éducation Environnementale Bénin" title="Éducation Environnementale Bénin"></div>
   <div class="container-fluid" style="margin-bottom: 70px;">
     <div class="row">
       <div class="col-sm-12 col-md-12 col-lg-5 col-xl-4">

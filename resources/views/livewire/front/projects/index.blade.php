@@ -1,6 +1,6 @@
 <div>
     <section class="page-title-layout3 page-title-light text-center bg-overlay">
-      <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" alt=""></div>
+      <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" @imgsize('assets/images/page-titles/banner-page-cndd.webp') @srcset('assets/images/page-titles/banner-page-cndd.webp', '100vw') alt="Forêt béninoise et communautés : bannière de CNDD Bénin" title="Forêt béninoise et communautés : bannière de CNDD Bénin"></div>
       <div class="container">
         <div class="row">
           <div class="col-12 text-center">
@@ -24,7 +24,7 @@
           <div class="col-sm-12 col-md-12 col-lg-6">
             <div class="service-item d-flex flex-column flex-sm-row shadow-sm rounded-4 mb-4 overflow-hidden bg-white">
               <div class="service-img" style="min-width: 200px;">
-                <img src="{{ asset('storage/'.$project->thumbnail) }}" alt="{{ $project->title }}" title="{{ $project->title }}" style="height: 100%; width: 100%; object-fit: cover;" loading="lazy" decoding="async">
+                <img src="{{ asset('storage/'.$project->thumbnail) }}" @imgsize('storage/'.$project->thumbnail) @srcset('storage/'.$project->thumbnail, '(max-width: 576px) 100vw, (max-width: 992px) 50vw, 400px') alt="{{ $project->title }}" title="{{ $project->title }}" style="height: 100%; width: 100%; object-fit: cover;" loading="lazy" decoding="async">
               </div>
               <div class="service-body p-4">
                 <div class="service-category">

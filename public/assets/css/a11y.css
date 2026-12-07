@@ -606,7 +606,9 @@ button.accordion-title:hover {
 @media (prefers-reduced-motion:reduce){.fa-spin{animation-duration:2.5s}}
 
 /* Anti-CLS : avant l'initialisation de Slick (JS en defer), seul le premier élément est affiché, pour éviter l'empilement puis l'effondrement des slides. */
-.slick-carousel:not(.slick-initialized) > *:not(:first-child){display:none}
+.slick-carousel:not(.slick-initialized) > *:not(:first-child){display:none !important}
+/* Avant l'initialisation de Slick, le premier slide prend déjà la largeur et la hauteur qu'il aura ensuite (évite un décalage de mise en page de tout ce qui suit). */
+.slick-carousel:not(.slick-initialized) > .slide-item > .container{width:100%}
 
 /* ---- Flèches des menus : Font Awesome 5 ayant été retiré, le chevron est dessiné par un masque SVG (aucune police) ---- */
 .navbar .dropdown-toggle::after,
@@ -640,4 +642,35 @@ button.accordion-title:hover {
   content: "\203A";
   font-family: inherit;
   font-weight: 700;
+}
+
+/* ==========================================================================
+   Images de fond (.bg-img) en CSS pur : l'<img> couvre son parent (object-fit), sans JavaScript.
+   L'image garde ses attributs alt et title dans le DOM. Le parent devient un contexte d'empilement
+   (isolation) et l'image passe derrière son contenu et son voile (.bg-overlay:before, z-index: -1).
+   ========================================================================== */
+/* Les attributs width/height des <img> ne servent qu'à réserver l'espace (ratio) : la hauteur reste automatique,
+   sauf règle CSS explicite (:where() = spécificité nulle). */
+:where(img[height]) {
+  height: auto;
+}
+*:has(> .bg-img > img) {
+  position: relative;
+  isolation: isolate;
+}
+.bg-img:has(> img) {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+.bg-img > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.bg-img.background-size-auto > img {
+  object-fit: none;
 }

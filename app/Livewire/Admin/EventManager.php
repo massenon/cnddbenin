@@ -108,7 +108,7 @@ class EventManager extends Component
         $bannerPath = $this->existingBanner;
         if ($this->banner) {
             if ($this->existingBanner) Storage::disk('public')->delete($this->existingBanner);
-            $bannerPath = $this->banner->store('events', 'public');
+            $bannerPath = app(\App\Support\ImageOptimizer::class)->store($this->banner, 'events', 1400);
         }
 
         Event::updateOrCreate(['id' => $this->eventId], [

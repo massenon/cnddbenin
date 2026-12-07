@@ -89,7 +89,7 @@ class PageManager extends Component
         $path = $this->existingBanner;
         if ($this->banner_image) {
             if ($this->existingBanner) Storage::disk('public')->delete($this->existingBanner);
-            $path = $this->banner_image->store('pages', 'public');
+            $path = app(\App\Support\ImageOptimizer::class)->store($this->banner_image, 'pages', 1920);
         }
 
         Page::updateOrCreate(['id' => $this->pageId], [

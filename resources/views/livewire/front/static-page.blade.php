@@ -1,6 +1,6 @@
 <div>
     <section class="page-title-layout3 page-title-light bg-overlay">
-      <div class="bg-img"><img src="{{ $page->banner_image ? asset('storage/' . $page->banner_image) : asset('assets/images/page-titles/banner-page-cndd.webp') }}" alt=""></div>
+      <div class="bg-img"><img src="{{ $page->banner_image && (is_file(public_path('storage/' . $page->banner_image)) || \Illuminate\Support\Facades\Storage::disk('public')->exists($page->banner_image)) ? asset('storage/' . $page->banner_image) : asset('assets/images/page-titles/banner-page-cndd.webp') }}" alt="Forêt béninoise et communautés : bannière de CNDD Bénin" title="Forêt béninoise et communautés : bannière de CNDD Bénin"></div>
       <div class="container">
         <nav aria-label="Fil d'Ariane">
           <ol class="breadcrumb mb-20">

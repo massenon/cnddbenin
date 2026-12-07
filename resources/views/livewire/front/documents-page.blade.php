@@ -1,7 +1,7 @@
 <div>
     <!-- Page Title -->
     <section class="page-title-layout1 page-title-light text-center bg-overlay">
-      <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" alt=""></div>
+      <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" @imgsize('assets/images/page-titles/banner-page-cndd.webp') @srcset('assets/images/page-titles/banner-page-cndd.webp', '100vw') alt="Forêt béninoise et communautés : bannière de CNDD Bénin" title="Forêt béninoise et communautés : bannière de CNDD Bénin"></div>
       <div class="container">
         <div class="row">
           <div class="col-12 text-center">
@@ -42,7 +42,7 @@
               </div><!-- /.service-body -->
               
               <div class="service-overlay bg-overlay bg-overlay-primary">
-                <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/process_cndd.webp') }}" alt=""></div>
+                <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/process_cndd.webp') }}" @imgsize('assets/images/backgrounds/process_cndd.webp') @srcset('assets/images/backgrounds/process_cndd.webp', '100vw') alt="Méthode d'intervention de CNDD Bénin auprès des communautés" title="Méthode d'intervention de CNDD Bénin auprès des communautés"></div>
               </div>
             </div>
           </div>

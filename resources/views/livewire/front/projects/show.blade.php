@@ -3,7 +3,7 @@
        page title 
     =========================== -->
     <section class="page-title-layout4 page-title-light text-center bg-overlay bg-parallax">
-      <div class="bg-img"><img src="{{ asset('storage/'.$project->thumbnail) }}" alt="{{ $project->title }}" title="{{ $project->title }}"></div>
+      <div class="bg-img"><img src="{{ asset('storage/'.$project->thumbnail) }}" @imgsize('storage/'.$project->thumbnail) @srcset('storage/'.$project->thumbnail, '(max-width: 992px) 100vw, 800px') alt="{{ $project->title }}" title="{{ $project->title }}"></div>
       <div class="container">
         <div class="row">
           <div class="col-12 col-xl-10 offset-xl-1">
@@ -102,7 +102,7 @@
 
               </div><!-- /.col-md-6 -->
               <div class="col-sm-12 col-md-6">
-                <img src="{{ asset('storage/'.$project->thumbnail) }}" alt="{{ $project->title }}" title="{{ $project->title }}" loading="lazy" decoding="async">
+                <img src="{{ asset('storage/'.$project->thumbnail) }}" @imgsize('storage/'.$project->thumbnail) @srcset('storage/'.$project->thumbnail, '(max-width: 992px) 100vw, 800px') alt="{{ $project->title }}" title="{{ $project->title }}" loading="lazy" decoding="async">
               </div><!-- /.col-md-6 -->
             </div>
 
@@ -115,7 +115,7 @@
                 @foreach($project->gallery as $img)
                 <div class="col-6 col-md-4 mb-30">
                     <a class="popup-gallery-item" href="{{ asset('storage/'.$img) }}" aria-label="Agrandir la photo {{ $loop->iteration }} du projet {{ $project->title }}">
-                        <img src="{{ asset('storage/'.$img) }}" class="img-fluid rounded shadow-sm" style="height: 200px; width: 100%; object-fit: cover;" alt="Photo {{ $loop->iteration }} du projet {{ $project->title }}" title="Photo {{ $loop->iteration }} du projet {{ $project->title }}" loading="lazy" decoding="async">
+                        <img src="{{ asset('storage/'.$img) }}" @imgsize('storage/'.$img) @srcset('storage/'.$img, '(max-width: 576px) 100vw, (max-width: 992px) 50vw, 400px') class="img-fluid rounded shadow-sm" style="height: 200px; width: 100%; object-fit: cover;" alt="Photo {{ $loop->iteration }} du projet {{ $project->title }}" title="Photo {{ $loop->iteration }} du projet {{ $project->title }}" loading="lazy" decoding="async">
                     </a>
                 </div>
                 @endforeach
@@ -145,7 +145,7 @@
             <div class="service-item d-flex shadow-sm">
               <div class="service-img">
                 <div class="bg-img">
-                  <img src="{{ asset('storage/'.$recent->thumbnail) }}" alt="{{ $recent->title }}" title="{{ $recent->title }}">
+                  <img src="{{ asset('storage/'.$recent->thumbnail) }}" @imgsize('storage/'.$recent->thumbnail) @srcset('storage/'.$recent->thumbnail, '(max-width: 576px) 100vw, (max-width: 992px) 50vw, 400px') alt="{{ $recent->title }}" title="{{ $recent->title }}">
                 </div>
               </div><!-- /.service-img -->
               <div class="service-body">
@@ -168,6 +168,9 @@
           </div><!-- /.col-lg-6 -->
           @endforeach
         </div><!-- /.row -->
+        <div class="row"><div class="col-12">
+          @include('partials.front.related-links', ['links' => \App\Support\InternalLinks::forProject($project)])
+        </div></div>
       </div><!-- /.container -->
     </section><!-- /.Services Layout 1 -->
 

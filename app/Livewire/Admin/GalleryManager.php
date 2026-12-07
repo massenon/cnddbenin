@@ -108,7 +108,7 @@ class GalleryManager extends Component
         }
         if ($this->new_images) {
             foreach ($this->new_images as $img) {
-                $allImages[] = $img->store('galleries', 'public');
+                $allImages[] = app(\App\Support\ImageOptimizer::class)->store($img, 'galleries', 1600);
             }
         }
 

@@ -23,7 +23,7 @@
                 <div class="post-meta-cat">
                   <a href="{{ route('front.blog.index', ['category' => $post->category->slug]) }}">{{ $post->category->name }}</a>
                 </div>
-                <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}" title="{{ $post->title }}" loading="lazy" decoding="async">
+                <img src="{{ asset('storage/' . $post->image) }}" @imgsize('storage/'.$post->image) @srcset('storage/'.$post->image, '(max-width: 992px) 100vw, 800px') alt="{{ $post->title }}" title="{{ $post->title }}" loading="lazy" decoding="async">
               </div>
               <div class="post-body">
                 <div class="post-meta d-flex align-items-center mt-0 pt-0 border-0">
@@ -34,6 +34,7 @@
                 <div class="post-desc">
                   {!! \App\Support\HtmlSanitizer::clean($post->content, 2) !!}
                 </div>
+                @include('partials.front.related-links', ['links' => \App\Support\InternalLinks::forPost($post)])
                 
                 <!-- Share & Tags -->
                 <div class="d-flex flex-wrap justify-content-between align-items-center border-top pt-30 mt-40">
@@ -110,7 +111,7 @@
                   @foreach($recentPosts as $recent)
                   <div class="widget-post-item d-flex align-items-center">
                     <div class="widget-post-img">
-                      <a href="{{ route('front.blog.show', $recent->slug) }}"><img src="{{ asset('storage/' . $recent->image) }}" alt="{{ $recent->title }}" title="{{ $recent->title }}" loading="lazy" decoding="async"></a>
+                      <a href="{{ route('front.blog.show', $recent->slug) }}"><img src="{{ asset('storage/' . $recent->image) }}" @imgsize('storage/'.$recent->image) @srcset('storage/'.$recent->image, '(max-width: 576px) 100vw, (max-width: 992px) 50vw, 400px') alt="{{ $recent->title }}" title="{{ $recent->title }}" loading="lazy" decoding="async"></a>
                     </div>
                     <div class="widget-post-content">
                       <span class="widget-post-date">{{ $recent->published_at->format('d M, Y') }}</span>

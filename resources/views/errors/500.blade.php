@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
     <title>Erreur Serveur | CNDD ONG</title>
-    <link rel="icon" type="image/png" href="{{ asset('admin_assets/assets/images/favicon.png') }}">
+    @include('partials.favicons')
     
     <!-- GXON Styles -->
     <link rel="stylesheet" href="{{ asset('admin_assets/assets/libs/flaticon/css/all/all.css') }}">

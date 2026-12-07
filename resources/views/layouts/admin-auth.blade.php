@@ -8,7 +8,7 @@
     <title>{{ $title ?? 'Authentification' }} | CNDD Admin</title>
 
     <!-- GXON Favicon -->
-    <link rel="icon" type="image/png" href="{{ asset('admin_assets/assets/images/favicon.png') }}">
+    @include('partials.favicons')
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

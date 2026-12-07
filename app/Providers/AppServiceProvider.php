@@ -25,5 +25,10 @@ class AppServiceProvider extends ServiceProvider
             \App\Http\Middleware\EnsureRole::class,
             \App\Http\Middleware\EnsureUnlocked::class,
         ]);
+
+        // @imgsize('storage/partners/logo.png') => width="…" height="…" (dimensions réelles, anti-décalage de mise en page).
+        // @srcset('storage/blog/photo.jpg', '(max-width: 576px) 100vw, 400px') => srcset + sizes (variantes WebP si elles existent).
+        \Illuminate\Support\Facades\Blade::directive('srcset', fn (string $expression) => "<?php echo \\App\\Support\\ImageInfo::srcset({$expression}); ?>");
+        \Illuminate\Support\Facades\Blade::directive('imgsize', fn (string $expression) => "<?php echo \\App\\Support\\ImageInfo::attrs({$expression}); ?>");
     }
 }

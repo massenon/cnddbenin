@@ -2,7 +2,7 @@
 
     <!-- Page Title -->
     <section class="page-title-layout1 page-title-light text-center bg-overlay">
-      <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" alt=""></div>
+      <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" @imgsize('assets/images/page-titles/banner-page-cndd.webp') @srcset('assets/images/page-titles/banner-page-cndd.webp', '100vw') alt="Forêt béninoise et communautés : bannière de CNDD Bénin" title="Forêt béninoise et communautés : bannière de CNDD Bénin"></div>
       <div class="container">
         <div class="row">
           <div class="col-12 text-center">
@@ -54,7 +54,7 @@
                 </a>
               </div>
               <div class="service-overlay bg-overlay bg-overlay-primary">
-                <div class="bg-img"><img src="{{ $domain->image_url }}" alt=""></div>
+                <div class="bg-img"><img src="{{ $domain->image_url }}" @imgsize($domain->image_url) alt="{{ $domain->title }} : CNDD Bénin" title="{{ $domain->title }}"></div>
               </div>
               <span class="service-category">CNDD</span>
             </div>
