@@ -54,7 +54,7 @@
                 </a>
               </div>
               <div class="service-overlay bg-overlay bg-overlay-primary">
-                <div class="bg-img"><img src="{{ $domain->image_url }}" @imgsize($domain->image_url) alt="{{ $domain->title }} : CNDD Bénin" title="{{ $domain->title }}"></div>
+                <div class="bg-img"><img src="{{ $domain->image_url }}" @imgsize($domain->image_url) loading="lazy" decoding="async" alt="{{ $domain->title }} : CNDD Bénin" title="{{ $domain->title }}"></div>
               </div>
               <span class="service-category">CNDD</span>
             </div>

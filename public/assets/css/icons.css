@@ -1,11 +1,7 @@
 /* Template custom icon Font*/
-@font-face {
-  font-family: icomoon;
-  src: url(../fonts/icomoon.woff2) format("woff2"), url(../fonts/icomoon.woff) format("woff");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap
-}
+/* Police d'icônes en deux parties complémentaires (même famille, plages disjointes) : le noyau (icônes réellement utilisées, ~4 Ko) se charge toujours ; la police complète (~100 Ko) ne se charge que si une page affiche une icône hors du noyau (par exemple une icône saisie dans l'administration). */
+@font-face{font-family:icomoon;src:url(../fonts/icomoon-core.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+E900,U+E902-E908,U+E91B,U+E91E,U+E923,U+E932,U+E94D,U+E995,U+E9CD-E9CE,U+E9D2-E9D4,U+E9D6-E9D7}
+@font-face{font-family:icomoon;src:url(../fonts/icomoon.woff2) format("woff2"),url(../fonts/icomoon.woff) format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0-1,U+20,U+E901,U+E909-E91A,U+E91C-E91D,U+E91F-E922,U+E924-E931,U+E933-E94C,U+E94E-E994,U+E996-E9CC,U+E9CF-E9D1,U+E9D5}
 
 [class^="icon-"],
 [class*=" icon-"] {

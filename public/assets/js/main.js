@@ -24,6 +24,45 @@
     aucun JavaScript spécifique n'est nécessaire.
  ----------------------------*/
 
+/*==========   Chargement à la demande des bibliothèques lourdes   ==========
+   Seuls jQuery et ce fichier sont chargés avec la page. Bootstrap JS (menus mobiles, accordéons, onglets),
+   Slick (carrousels) et Magnific Popup (galerie) sont chargés quand la page en a besoin : à l'inactivité du
+   navigateur, à l'approche d'un carrousel, ou immédiatement au premier clic sur l'élément concerné.
+   Cela retire ~140 Ko de JavaScript du chemin critique (moins de blocage du fil principal sur mobile). */
+var CNDD_SCRIPT = document.currentScript ? document.currentScript.src : '';
+var CNDD_VENDOR = {};
+function loadVendor(name) {
+    if (CNDD_VENDOR[name]) {
+        return CNDD_VENDOR[name];
+    }
+    CNDD_VENDOR[name] = new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        var query = CNDD_SCRIPT.indexOf('?') > -1 ? CNDD_SCRIPT.slice(CNDD_SCRIPT.indexOf('?')) : '';
+        s.src = CNDD_SCRIPT.replace(/[^\/]*$/, '') + 'vendor/' + name + '.min.js' + query;
+        s.async = true;
+        s.onload = function () { resolve(); };
+        s.onerror = function () { delete CNDD_VENDOR[name]; reject(new Error('Chargement de ' + name + ' impossible')); };
+        document.head.appendChild(s);
+    });
+    return CNDD_VENDOR[name];
+}
+// Exécute fn quand le navigateur est inactif (ou après timeout ms au plus tard).
+function whenIdle(fn, timeout) {
+    if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(fn, {timeout: timeout || 2000});
+    } else {
+        window.setTimeout(fn, 200);
+    }
+}
+// Après le chargement complet de la page (évite de concurrencer le rendu initial).
+function afterLoad(fn) {
+    if (document.readyState === 'complete') {
+        fn();
+    } else {
+        window.addEventListener('load', fn, {once: true});
+    }
+}
+
 $(function () {
 
     "use strict";
@@ -185,6 +224,34 @@ $(function () {
         $win.on('resize', syncDropdownMode);
     }
 
+
+    /*==========   02b- Bootstrap JS à la demande   ==========*/
+    var bootstrapReady = false;
+    function ensureBootstrap() {
+        return loadVendor('bootstrap').then(function () { bootstrapReady = true; });
+    }
+    if ($('[data-bs-toggle], [data-bs-dismiss]').length) {
+        // 3 s après le chargement : ces ~25 Ko n'ont pas à concurrencer le rendu initial (le premier clic les charge de toute façon).
+        afterLoad(function () { setTimeout(function () { whenIdle(ensureBootstrap, 3000); }, 3000); });
+        // Clic avant le chargement : on le met en attente, on charge, puis on le rejoue (une seule fois).
+        document.addEventListener('click', function (e) {
+            if (bootstrapReady || e.__replayed) {
+                return;
+            }
+            var trigger = e.target.closest ? e.target.closest('[data-bs-toggle]') : null;
+            if (!trigger) {
+                return;
+            }
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            ensureBootstrap().then(function () {
+                var again = new MouseEvent('click', {bubbles: true, cancelable: true, view: window});
+                again.__replayed = true;
+                trigger.dispatchEvent(again);
+            });
+        }, true);
+    }
+
     /*==========   03- Barre sticky + bouton « Retour en haut »   ==========*/
     var $stickyNavbar = $('.sticky-navbar');
     var $scrollTopBtn = $('#scrollTopBtn');
@@ -333,8 +400,8 @@ $(function () {
         }
     }
 
-    $('.slick-carousel').each(function () {
-        var $carousel = $(this);
+    function initCarousel(carouselEl) {
+        var $carousel = $(carouselEl);
         var opts = $carousel.data('slick') || {};
         var wantsAutoplay = !!opts.autoplay;
 
@@ -398,37 +465,110 @@ $(function () {
         if (wantsAutoplay) {
             addPauseControl($carousel);
         }
-    });
+    }
 
-    /*==========   09- Magnific Popup (galerie)   ==========*/
-    $('.popup-gallery-item').magnificPopup({
-        type: 'image',
-        tLoading: 'Chargement de l’image n°%curr%…',
-        tClose: 'Fermer (Échap)',
-        mainClass: 'mfp-img-mobile',
-        gallery: {
-            enabled: true,
-            navigateByImgClick: true,
-            preload: [0, 1],
-            tPrev: 'Précédent (flèche gauche)',
-            tNext: 'Suivant (flèche droite)',
-            tCounter: '%curr% sur %total%'
-        },
-        image: {
-            tError: '<a href="%url%">L’image n°%curr%</a> n’a pas pu être chargée.'
-        }
-    });
-
-    /*==========   10- NiceSelect   ==========*/
-    // Les <select> pilotés par Livewire (attributs wire:*) restent natifs : nice-select masque le <select>
-    // et déclenche "change" via jQuery, évènement que Livewire n'écoute pas (valeur jamais transmise).
-    // Le <select> natif est de toute façon plus accessible (clavier, lecteurs d'écran).
-    $('select').filter(function () {
-        for (var i = 0; i < this.attributes.length; i++) {
-            if (this.attributes[i].name.indexOf('wire:') === 0) {
-                return false;
+    // Initialisation différée : carrousel visible à l'ouverture = à l'inactivité du navigateur (la première
+    // diapositive est déjà affichée par le CSS) ; carrousel plus bas = quand il approche de l'écran.
+    var carousels = $('.slick-carousel').get();
+    if (carousels.length) {
+        var startCarousel = function (el) {
+            if (el.__cnddStarted) {
+                return;
+            }
+            el.__cnddStarted = true;
+            loadVendor('slick').then(function () {
+                initCarousel(el);
+            });
+        };
+        var nearScreen = function (el) {
+            // On mesure la section qui contient le carrousel (sa boîte existe même quand son contenu est différé par
+            // content-visibility) : mesurer le carrousel lui-même forcerait la mise en page de toute la section.
+            var box = el.closest('section') || el;
+            return box.getBoundingClientRect().top < window.innerHeight * 1.5;
+        };
+        var below = [];
+        carousels.forEach(function (el) {
+            if (nearScreen(el)) {
+                // Carrousel d'ouverture (hero) : la première diapositive est déjà affichée par le CSS. Slick démarre
+                // au premier geste du visiteur, ou 4 s après le chargement : cela laisse le rendu initial et le
+                // chargement de l'image principale tranquilles (les diapositives suivantes ne sont téléchargées
+                // qu'à ce moment-là).
+                var go = function () { startCarousel(el); };
+                ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(function (ev) {
+                    window.addEventListener(ev, go, {once: true, passive: true});
+                });
+                afterLoad(function () { setTimeout(function () { whenIdle(go, 1500); }, 4000); });
+            } else {
+                below.push(el);
+            }
+        });
+        if (below.length) {
+            if ('IntersectionObserver' in window) {
+                var carouselObserver = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            carouselObserver.unobserve(entry.target);
+                            startCarousel(entry.target);
+                        }
+                    });
+                }, {rootMargin: '600px 0px'});
+                below.forEach(function (el) { carouselObserver.observe(el); });
+            } else {
+                afterLoad(function () { below.forEach(startCarousel); });
             }
         }
-        return true;
-    }).niceSelect();
+    }
+
+    /*==========   09- Magnific Popup (galerie)   ==========*/
+    // Chargé seulement sur les pages qui ont une galerie, à l'inactivité ou au premier clic sur une image
+    // (le clic est rejoué une fois la bibliothèque prête).
+    var galleryItems = $('.popup-gallery-item');
+    if (galleryItems.length) {
+        var magnificReady = false;
+        var startMagnific = function () {
+            return loadVendor('magnific').then(function () {
+                if (magnificReady) {
+                    return;
+                }
+                magnificReady = true;
+                $('.popup-gallery-item').magnificPopup({
+                    type: 'image',
+                    tLoading: 'Chargement de l’image n°%curr%…',
+                    tClose: 'Fermer (Échap)',
+                    mainClass: 'mfp-img-mobile',
+                    gallery: {
+                        enabled: true,
+                        navigateByImgClick: true,
+                        preload: [0, 1],
+                        tPrev: 'Précédent (flèche gauche)',
+                        tNext: 'Suivant (flèche droite)',
+                        tCounter: '%curr% sur %total%'
+                    },
+                    image: {
+                        tError: '<a href="%url%">L’image n°%curr%</a> n’a pas pu être chargée.'
+                    }
+                });
+            });
+        };
+        afterLoad(function () { setTimeout(function () { whenIdle(startMagnific, 3000); }, 3000); });
+        document.addEventListener('click', function (e) {
+            if (magnificReady || e.__replayed) {
+                return;
+            }
+            var item = e.target.closest ? e.target.closest('.popup-gallery-item') : null;
+            if (!item) {
+                return;
+            }
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            startMagnific().then(function () {
+                var again = new MouseEvent('click', {bubbles: true, cancelable: true, view: window});
+                again.__replayed = true;
+                item.dispatchEvent(again);
+            });
+        }, true);
+    }
+
+    // NiceSelect : retiré. Aucun <select> du site public ne l'utilisait (ceux de Livewire restent natifs,
+    // plus accessibles au clavier et aux lecteurs d'écran).
 });

@@ -47,6 +47,8 @@ use App\Livewire\Front\{FaqPage, StaticPage, SitemapPage};
 
 // sitemap.xml dynamique (déclaré dans robots.txt)
 Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap.xml');
+// llms.txt : présentation du site pour les assistants IA (format llmstxt.org)
+Route::get('/llms.txt', [\App\Http\Controllers\LlmsController::class, 'index'])->name('llms.txt');
 
 // Images téléversées présentes dans storage/app/public mais absentes de public/storage (voir le contrôleur).
 Route::get('/storage/{path}', [\App\Http\Controllers\PublicStorageController::class, 'show'])

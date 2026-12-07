@@ -150,7 +150,7 @@
           <!-- Item 1 -->
           <div class="pricing-item d-flex">
             <div class="pricing-img">
-              <div class="bg-img"><img src="{{ asset('assets/images/banners/agro-cndd.webp') }}" @imgsize('assets/images/banners/agro-cndd.webp') @srcset('assets/images/banners/agro-cndd.webp', '(max-width: 768px) 100vw, 50vw') alt="Agriculture durable : techniques agroécologiques" title="Agriculture durable : techniques agroécologiques"></div>
+              <div class="bg-img"><img src="{{ asset('assets/images/banners/agro-cndd.webp') }}" @imgsize('assets/images/banners/agro-cndd.webp') @srcset('assets/images/banners/agro-cndd.webp', '(max-width: 768px) 100vw, 50vw') loading="lazy" decoding="async" alt="Agriculture durable : techniques agroécologiques" title="Agriculture durable : techniques agroécologiques"></div>
             </div>
             <div class="pricing-widget">
               <div class="pricing-body">
@@ -167,7 +167,7 @@
           <!-- Item 2 -->
           <div class="pricing-item d-flex">
             <div class="pricing-img">
-              <div class="bg-img"><img src="{{ asset('assets/images/banners/eco-cndd.webp') }}" @imgsize('assets/images/banners/eco-cndd.webp') @srcset('assets/images/banners/eco-cndd.webp', '(max-width: 768px) 100vw, 50vw') alt="Préservation de l'environnement et de la faune" title="Préservation de l'environnement et de la faune"></div>
+              <div class="bg-img"><img src="{{ asset('assets/images/banners/eco-cndd.webp') }}" @imgsize('assets/images/banners/eco-cndd.webp') @srcset('assets/images/banners/eco-cndd.webp', '(max-width: 768px) 100vw, 50vw') loading="lazy" decoding="async" alt="Préservation de l'environnement et de la faune" title="Préservation de l'environnement et de la faune"></div>
             </div>
             <div class="pricing-widget">
               <div class="pricing-body">

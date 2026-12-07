@@ -145,7 +145,7 @@
             <div class="service-item d-flex shadow-sm">
               <div class="service-img">
                 <div class="bg-img">
-                  <img src="{{ asset('storage/'.$recent->thumbnail) }}" @imgsize('storage/'.$recent->thumbnail) @srcset('storage/'.$recent->thumbnail, '(max-width: 576px) 100vw, (max-width: 992px) 50vw, 400px') alt="{{ $recent->title }}" title="{{ $recent->title }}">
+                  <img src="{{ asset('storage/'.$recent->thumbnail) }}" @imgsize('storage/'.$recent->thumbnail) @srcset('storage/'.$recent->thumbnail, '(max-width: 576px) 100vw, (max-width: 992px) 50vw, 400px') loading="lazy" decoding="async" alt="{{ $recent->title }}" title="{{ $recent->title }}">
                 </div>
               </div><!-- /.service-img -->
               <div class="service-body">

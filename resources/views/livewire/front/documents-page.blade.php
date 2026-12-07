@@ -42,7 +42,7 @@
               </div><!-- /.service-body -->
               
               <div class="service-overlay bg-overlay bg-overlay-primary">
-                <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/process_cndd.webp') }}" @imgsize('assets/images/backgrounds/process_cndd.webp') @srcset('assets/images/backgrounds/process_cndd.webp', '100vw') alt="Méthode d'intervention de CNDD Bénin auprès des communautés" title="Méthode d'intervention de CNDD Bénin auprès des communautés"></div>
+                <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/process_cndd.webp') }}" @imgsize('assets/images/backgrounds/process_cndd.webp') @srcset('assets/images/backgrounds/process_cndd.webp', '100vw') loading="lazy" decoding="async" alt="Méthode d'intervention de CNDD Bénin auprès des communautés" title="Méthode d'intervention de CNDD Bénin auprès des communautés"></div>
               </div>
             </div>
           </div>

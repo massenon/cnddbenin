@@ -16,21 +16,38 @@
     @include('partials.front.seo', ['livewireTitle' => $title ?? null, 'defaultKeywords' => $defaultKeywords])
     @include('partials.favicons')
 
-    <!-- Google Analytics (Global Site Tag) -->
+    {{-- Google Analytics : la file d'attente gtag() est prête tout de suite, mais le script (~150 Ko) ne se charge
+         qu'au premier geste du visiteur ou 6 s après le chargement de la page, pour ne pas bloquer le rendu. --}}
     @if(!empty($settings['google_analytics_id']))
-        <script async src="https://www.googletagmanager.com/gtag/js?id={{ $settings['google_analytics_id'] }}"></script>
         <script>
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', '{{ $settings['google_analytics_id'] }}');
+            (function () {
+                var started = false;
+                function start() {
+                    if (started) { return; }
+                    started = true;
+                    var s = document.createElement('script');
+                    s.async = true;
+                    s.src = 'https://www.googletagmanager.com/gtag/js?id={{ $settings['google_analytics_id'] }}';
+                    document.head.appendChild(s);
+                }
+                ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) {
+                    window.addEventListener(ev, start, {once: true, passive: true});
+                });
+                window.addEventListener('load', function () { setTimeout(start, 6000); }, {once: true});
+            })();
         </script>
     @endif
 
     <!-- Polices auto-hébergées (plus d'appel à Google Fonts / Font Awesome) : préchargement des fontes du texte courant -->
-    <link rel="preload" href="{{ asset('assets/fonts/web/FiraSans-400.woff2') }}" as="font" type="font/woff2" crossorigin>
+    {{-- Fontes réellement affichées au premier rendu (Fira Sans 500/700 = titres et menu, Roboto variable 400-700 = texte) :
+         préchargées en parallèle du CSS pour éviter une seconde mise en page au moment du remplacement de police. --}}
+    <link rel="preload" href="{{ asset('assets/fonts/web/FiraSans-500.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ asset('assets/fonts/web/FiraSans-700.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="{{ asset('assets/fonts/icomoon.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('assets/fonts/web/Roboto-var.woff2') }}" as="font" type="font/woff2" crossorigin>
 
     {{-- CSS regroupé et minifié : fonts + libraries + style + icons + a11y (sources conservées ; voir `npm run build`).
          Accessibilité (WCAG 2.2 AA) : focus visible, contrastes, cibles tactiles, mouvement réduit = a11y.css. --}}
@@ -55,6 +72,6 @@
 
     {{-- jQuery 3.7.1 + plugins + main.js regroupés et minifiés ; defer = ne bloque plus le rendu. --}}
     <script src="{{ asset('assets/js/app.min.js') }}?v={{ filemtime(public_path('assets/js/app.min.js')) }}" defer></script>
-    @livewireScripts
+    @include('partials.front.livewire-lazy')
 </body>
 </html>

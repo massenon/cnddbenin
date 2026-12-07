@@ -674,3 +674,13 @@ button.accordion-title:hover {
 .bg-img.background-size-auto > img {
   object-fit: none;
 }
+
+/* ---- Performance : les sections sous la ligne de flottaison ne sont mises en page et dessinées que
+   quand elles approchent de l'écran (content-visibility:auto). Elles restent dans l'arbre d'accessibilité,
+   dans la recherche de la page (Ctrl+F) et dans les ancres. contain-intrinsic-size « auto » mémorise la
+   hauteur réelle une fois la section affichée, ce qui évite les sauts au défilement retour. ---- */
+main section + section,
+.footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1100px;
+}

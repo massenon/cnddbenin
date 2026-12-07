@@ -55,7 +55,7 @@
           <div class="col-sm-12 col-md-3 col-lg-4 col-xl-6">
             <div class="banner-img h-100">
               <!-- Recommandation : Utilisez une belle photo de l'équipe avec les communautés ou d'un reboisement -->
-              <div class="bg-img"><img src="{{ asset('assets/images/banners/planting_kids.webp') }}" @imgsize('assets/images/banners/planting_kids.webp') @srcset('assets/images/banners/planting_kids.webp', '(max-width: 768px) 100vw, 50vw') alt="Action terrain CNDD" title="Action terrain CNDD"></div>
+              <div class="bg-img"><img src="{{ asset('assets/images/banners/planting_kids.webp') }}" @imgsize('assets/images/banners/planting_kids.webp') @srcset('assets/images/banners/planting_kids.webp', '(max-width: 768px) 100vw, 50vw') loading="lazy" decoding="async" alt="Action terrain CNDD" title="Action terrain CNDD"></div>
             </div>
           </div><!-- /.col-xl-6 -->
           <div class="col-sm-12 col-md-9 col-lg-8 col-xl-6">

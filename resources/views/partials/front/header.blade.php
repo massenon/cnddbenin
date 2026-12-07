@@ -49,7 +49,12 @@
     <nav class="navbar navbar-expand-lg sticky-navbar" aria-label="Navigation principale">
         <div class="container-fluid">
             <a class="navbar-brand" href="{{ route('front.home') }}">
-                <img src="{{ app(\App\Support\Seo::class)->logoUrl($settings) }}" width="90" height="85" alt="{{ $settings['website_name'] ?? 'CNDD ONG' }} – retour à l'accueil" title="{{ $settings['website_name'] ?? 'CNDD ONG' }}" loading="lazy" decoding="async"> 
+                @php
+                    // Logo par défaut : version WebP 180 px (≈ 6 Ko au lieu de 33 Ko en PNG) ; un logo téléversé en administration est utilisé tel quel.
+                    $seoLogo = app(\App\Support\Seo::class)->logoUrl($settings);
+                    $headerLogo = str_ends_with($seoLogo, 'assets/images/logo/logo.png') ? asset('assets/images/logo/logo-180.webp') : $seoLogo;
+                @endphp
+                <img src="{{ $headerLogo }}" width="90" height="85" alt="{{ $settings['website_name'] ?? 'CNDD ONG' }} – retour à l'accueil" title="{{ $settings['website_name'] ?? 'CNDD ONG' }}" decoding="async" fetchpriority="high"> 
             </a>
             <button class="navbar-toggler" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainNavigation">
                 <span class="menu-lines" aria-hidden="true"><span></span></span>

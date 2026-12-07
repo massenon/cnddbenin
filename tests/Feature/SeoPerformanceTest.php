@@ -118,14 +118,38 @@ class SeoPerformanceTest extends TestCase
 
         $made = (new ImageOptimizer())->variants($file);
 
-        $this->assertSame([480, 800], $made);
-        $this->assertFileExists($this->tmp . DIRECTORY_SEPARATOR . 'photo-480w.webp');
-        $this->assertSame([480, 240], array_slice(getimagesize($this->tmp . DIRECTORY_SEPARATOR . 'photo-480w.webp'), 0, 2));
+        $this->assertSame([420, 640, 860], array_values(array_filter($made, fn ($w) => $w <= 860)));
+        $this->assertLessThan(1000, max($made), "Aucune variante ne doit atteindre la largeur de l'original");
+        $this->assertFileExists($this->tmp . DIRECTORY_SEPARATOR . 'photo-420w.webp');
+        $this->assertSame([420, 210], array_slice(getimagesize($this->tmp . DIRECTORY_SEPARATOR . 'photo-420w.webp'), 0, 2));
 
         $tiny = $this->tmp . DIRECTORY_SEPARATOR . 'tiny.jpg';
         imagejpeg(imagecreatetruecolor(300, 300), $tiny);
         $this->assertSame([], (new ImageOptimizer())->variants($tiny));
-        $this->assertSame([], (new ImageOptimizer())->variants($this->tmp . DIRECTORY_SEPARATOR . 'photo-480w.webp'), 'Pas de variante d\'une variante');
+        $this->assertSame([], (new ImageOptimizer())->variants($this->tmp . DIRECTORY_SEPARATOR . 'photo-420w.webp'), 'Pas de variante d\'une variante');
+    }
+
+    public function test_image_variants_are_never_heavier_than_the_original(): void
+    {
+        // Image déjà très compressée (qualité 10) : ses variantes ne l'allègent pas, elles ne doivent pas exister.
+        $file = $this->tmp . DIRECTORY_SEPARATOR . 'compressed.jpg';
+        $canvas = imagecreatetruecolor(1000, 700);
+        for ($i = 0; $i < 4000; $i++) {
+            imagesetpixel($canvas, random_int(0, 999), random_int(0, 699), random_int(0, 0xFFFFFF));
+        }
+        imagejpeg($canvas, $file, 10);
+
+        $made = (new ImageOptimizer())->variants($file);
+
+        foreach ($made as $width) {
+            $variant = ImageOptimizer::variantPath($file, $width);
+            $this->assertLessThan(filesize($file) * 0.9, filesize($variant), "variante {$width}w plus lourde que l'original");
+        }
+        foreach (ImageOptimizer::VARIANT_WIDTHS as $width) {
+            if (! in_array($width, $made, true)) {
+                $this->assertFileDoesNotExist(ImageOptimizer::variantPath($file, $width));
+            }
+        }
     }
 
     public function test_image_info_returns_real_dimensions_and_empty_for_unknown_files(): void

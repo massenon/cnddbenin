@@ -19,7 +19,7 @@
         data-slick='{"slidesToShow": 1,"autoplay": true, "arrows": true, "dots": true, "speed": 700,"fade": true,"cssEase": "linear"}'>
         @forelse($sliders as $slide)
         <div class="slide-item bg-overlay align-v-h">
-          <div class="bg-img"><img src="{{ asset('storage/'.$slide->image) }}" @imgsize('storage/'.$slide->image) @srcset('storage/'.$slide->image, '100vw') alt="{{ $slide->title }}" title="{{ $slide->title }}" decoding="async" @if($loop->first) fetchpriority="high" @else fetchpriority="low" @endif></div>
+          <div class="bg-img"><img src="{{ asset('storage/'.$slide->image) }}" @imgsize('storage/'.$slide->image) @srcset('storage/'.$slide->image, '100vw') alt="{{ $slide->title }}" title="{{ $slide->title }}" decoding="async" @if($loop->first) fetchpriority="high" @else fetchpriority="low" loading="lazy" @endif></div>
           <div class="container">
             <div class="row align-items-center">
               <div class="col-12 col-xl-7">
@@ -123,7 +123,7 @@
         Domaines d'Intervention
     =========================== -->
     <section class="services-layout6 services-carousel services-carousel-wide bg-overlay bg-overlay-primary-200-gradient pb-90 overflow-x-hidden">
-      <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/actions_cndd.webp') }}" @imgsize('assets/images/backgrounds/actions_cndd.webp') @srcset('assets/images/backgrounds/actions_cndd.webp', '100vw') alt="Actions de terrain de CNDD Bénin pour la nature et les communautés" title="Actions de terrain de CNDD Bénin pour la nature et les communautés"></div>
+      <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/actions_cndd.webp') }}" @imgsize('assets/images/backgrounds/actions_cndd.webp') @srcset('assets/images/backgrounds/actions_cndd.webp', '100vw') loading="lazy" decoding="async" alt="Actions de terrain de CNDD Bénin pour la nature et les communautés" title="Actions de terrain de CNDD Bénin pour la nature et les communautés"></div>
       <div class="container" style="margin-top: -90px;">
         <div class="row">
           <div class="col-sm-12 col-md-12 col-lg-12 col-xl-6 offset-xl-3">
@@ -238,7 +238,7 @@
 
 
 <section class="services-layout9 services-carousel services-carousel-wide bg-overlay bg-overlay-primary-200-gradient section-with-space-start overflow-x-hidden pt-130">
-  <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/actions_cndd.webp') }}" @imgsize('assets/images/backgrounds/actions_cndd.webp') @srcset('assets/images/backgrounds/actions_cndd.webp', '100vw') alt="Actions de terrain de CNDD Bénin pour la nature et les communautés" title="Actions de terrain de CNDD Bénin pour la nature et les communautés"></div>
+  <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/actions_cndd.webp') }}" @imgsize('assets/images/backgrounds/actions_cndd.webp') @srcset('assets/images/backgrounds/actions_cndd.webp', '100vw') loading="lazy" decoding="async" alt="Actions de terrain de CNDD Bénin pour la nature et les communautés" title="Actions de terrain de CNDD Bénin pour la nature et les communautés"></div>
   <div class="container-fluid">
     <div class="row">
       <div class="col-sm-12 col-md-12 col-lg-4 col-xl-4">
@@ -282,7 +282,7 @@
     </div><!-- /.row -->
   </div><!-- /.container-fluid -->
   <div class="section-secondary-bg bg-overlay bg-overlay-primary-gradient">
-    <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/projects_cndd.webp') }}" @imgsize('assets/images/backgrounds/projects_cndd.webp') @srcset('assets/images/backgrounds/projects_cndd.webp', '100vw') alt="Projets de conservation et de développement durable de CNDD Bénin" title="Projets de conservation et de développement durable de CNDD Bénin"></div>
+    <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/projects_cndd.webp') }}" @imgsize('assets/images/backgrounds/projects_cndd.webp') @srcset('assets/images/backgrounds/projects_cndd.webp', '100vw') loading="lazy" decoding="async" alt="Projets de conservation et de développement durable de CNDD Bénin" title="Projets de conservation et de développement durable de CNDD Bénin"></div>
   </div><!-- /.section-secondary-bg -->
 </section>
 
@@ -440,7 +440,7 @@
       @if($featured)
       <div class="col-sm-12 col-md-12 col-lg-12 col-xl-7">
         <div class="post-item featured-post">
-          <div class="bg-img"><img src="{{ asset('storage/'.$featured->image) }}" @imgsize('storage/'.$featured->image) @srcset('storage/'.$featured->image, '(max-width: 576px) 100vw, (max-width: 992px) 50vw, 400px') alt="{{ $featured->title }}" title="{{ $featured->title }}"></div>
+          <div class="bg-img"><img src="{{ asset('storage/'.$featured->image) }}" @imgsize('storage/'.$featured->image) @srcset('storage/'.$featured->image, '(max-width: 576px) 100vw, (max-width: 992px) 50vw, 400px') loading="lazy" decoding="async" alt="{{ $featured->title }}" title="{{ $featured->title }}"></div>
           <div class="post-body">
             <div class="post-meta-cat">
               <a href="{{ route('front.blog.index', ['category' => $featured->category->slug]) }}">{{ $featured->category->name }}</a>
@@ -490,7 +490,7 @@
 
 <section class="work-process-layout2 section-with-space-start pt-140 pb-0 bg-overlay">
   <!-- Recommandation : Utilisez ici une photo de la foule d'enfants sous l'arbre comme fond -->
-  <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/process_cndd.webp') }}" @imgsize('assets/images/backgrounds/process_cndd.webp') @srcset('assets/images/backgrounds/process_cndd.webp', '100vw') alt="Éducation Environnementale Bénin" title="Éducation Environnementale Bénin"></div>
+  <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/process_cndd.webp') }}" @imgsize('assets/images/backgrounds/process_cndd.webp') @srcset('assets/images/backgrounds/process_cndd.webp', '100vw') loading="lazy" decoding="async" alt="Éducation Environnementale Bénin" title="Éducation Environnementale Bénin"></div>
   <div class="container-fluid" style="margin-bottom: 70px;">
     <div class="row">
       <div class="col-sm-12 col-md-12 col-lg-5 col-xl-4">

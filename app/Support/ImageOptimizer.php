@@ -20,7 +20,7 @@ class ImageOptimizer
     public const QUALITY = 82;
 
     /** Largeurs des copies WebP allégées (srcset) ; créées seulement si l'original est plus large. */
-    public const VARIANT_WIDTHS = [480, 800];
+    public const VARIANT_WIDTHS = [420, 640, 860];
 
     /** Enregistre un fichier envoyé sur le disque public, puis l'optimise. Retourne le chemin relatif. */
     public function store(UploadedFile $file, string $directory, int $maxWidth = 1600): string
@@ -97,14 +97,14 @@ class ImageOptimizer
         return 0;
     }
 
-    /** Chemin d'une variante : « photo.jpg » + 480 => « photo-480w.webp ». */
+    /** Chemin d'une variante : « photo.jpg » + 420 => « photo-420w.webp ». */
     public static function variantPath(string $path, int $width): string
     {
         return preg_replace('/\.[A-Za-z0-9]+$/', '', $path) . '-' . $width . 'w.webp';
     }
 
     /**
-     * Crée les copies WebP réduites (480 et 800 px) d'une image, pour le srcset des cartes et vignettes.
+     * Crée les copies WebP réduites (420, 640 et 860 px) d'une image, pour le srcset des cartes et vignettes.
      * Les variantes existantes à jour sont conservées. Retourne les largeurs réellement présentes.
      *
      * @return list<int>
@@ -125,6 +125,12 @@ class ImageOptimizer
                 continue;
             }
             $target = self::variantPath($absolutePath, $width);
+            // Une variante qui n'allège pas l'original (image déjà très compressée) est inutile : le navigateur la
+            // choisirait pour rien. On la supprime et on passe à la suivante.
+            if (is_file($target) && filesize($target) >= (int) filesize($absolutePath) * 0.9) {
+                @unlink($target);
+                continue;
+            }
             if (! is_file($target) || filemtime($target) < filemtime($absolutePath)) {
                 $source ??= match ($info[2]) {
                     IMAGETYPE_JPEG => @imagecreatefromjpeg($absolutePath),
@@ -140,7 +146,11 @@ class ImageOptimizer
                 imagesavealpha($canvas, true);
                 imagefill($canvas, 0, 0, imagecolorallocatealpha($canvas, 0, 0, 0, 127));
                 imagecopyresampled($canvas, $source, 0, 0, 0, 0, $width, $height, imagesx($source), imagesy($source));
-                imagewebp($canvas, $target, 80);
+                imagewebp($canvas, $target, 76);
+                if (is_file($target) && filesize($target) >= (int) filesize($absolutePath) * 0.9) {
+                    @unlink($target);
+                    continue;
+                }
             }
             $made[] = $width;
         }

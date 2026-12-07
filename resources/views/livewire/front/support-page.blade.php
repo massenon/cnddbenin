@@ -27,7 +27,7 @@
           <div class="col-sm-12 col-md-12 col-lg-4">
             <aside class="sidebar has-marign-end sticky-top mb-50">
               <div class="widget widget-banner bg-overlay bg-overlay-primary overflow-hidden rounded-1">
-                <div class="bg-img"><img src="{{ asset('assets/images/banners/projet_cnnd.webp') }}" @imgsize('assets/images/banners/projet_cnnd.webp') @srcset('assets/images/banners/projet_cnnd.webp', '(max-width: 768px) 100vw, 50vw') alt="Projet de forêt soutenu par les dons à CNDD Bénin" title="Projet de forêt soutenu par les dons à CNDD Bénin"></div>
+                <div class="bg-img"><img src="{{ asset('assets/images/banners/projet_cnnd.webp') }}" @imgsize('assets/images/banners/projet_cnnd.webp') @srcset('assets/images/banners/projet_cnnd.webp', '(max-width: 768px) 100vw, 50vw') loading="lazy" decoding="async" alt="Projet de forêt soutenu par les dons à CNDD Bénin" title="Projet de forêt soutenu par les dons à CNDD Bénin"></div>
                 <div class="widget-content">
                   <h2 class="widget-title">Une gestion transparente de vos dons</h2>
                   <p class="widget-desc">L'ONG CNDD s'engage à fournir un rapport d'impact annuel à chaque donateur, détaillant l'utilisation des fonds sur le terrain.

@@ -37,6 +37,18 @@ class OptimizeImages extends Command
         $count = 0;
 
         foreach ($roots as $root) {
+            // Anciennes variantes 480/800 px, remplacées par 420/640/860 px : devenues inutiles, on les supprime.
+            $legacy = 0;
+            foreach ((new Finder())->files()->in($root)->name('/-(480|800)w\.webp$/') as $old) {
+                if (! $this->option('dry-run')) {
+                    @unlink($old->getRealPath());
+                }
+                $legacy++;
+            }
+            if ($legacy > 0) {
+                $this->line(sprintf('%d ancienne(s) variante(s) 480/800 px %s.', $legacy, $this->option('dry-run') ? 'à supprimer' : 'supprimée(s)'));
+            }
+
             $files = (new Finder())->files()->in($root)->name('/\.(jpe?g|png|webp)$/i')->notPath('livewire-tmp')->notName('/-\d+w\.webp$/');
             foreach ($files as $fileInfo) {
                 $relative = str_replace('\\', '/', $fileInfo->getRelativePathname());
