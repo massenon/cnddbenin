@@ -15,6 +15,7 @@
 import puppeteer from 'puppeteer-core';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, unlinkSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import postcss from 'postcss';
 
 const base = (process.argv[2] || 'http://127.0.0.1:8000').replace(/\/$/, '');
 const only = process.argv[3] ? new Set(process.argv[3].split(',')) : null;
@@ -174,6 +175,35 @@ function matchSelectors(selectors, templateClasses, dynamicSource, carouselSourc
 const PRELOADED_FONTS = ['FiraSans-500', 'FiraSans-700', 'Roboto-var'];
 const optionalForPreloaded = (css) => css.replace(/@font-face{[^}]*}/g, (face) => (PRELOADED_FONTS.some((f) => face.includes(f + '.woff2')) ? face.replace('font-display:swap', 'font-display:optional') : face));
 
+
+// Propriétés personnalisées (--bs-*, ...) déclarées mais jamais lues par un var() : le thème Bootstrap en déclare plus de 300,
+// la plupart ne servent à aucun composant du site. Les retirer allège la feuille et le calcul de style de chaque élément.
+// Une propriété est « lue » si un var(--nom) figure dans une feuille, une vue, un composant PHP ou un script du front.
+function listFiles(dir, ext, out = []) {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+        const p = `${dir}/${e.name}`;
+        if (e.isDirectory()) listFiles(p, ext, out); else if (ext.test(e.name)) out.push(p);
+    }
+    return out;
+}
+const outsideReads = new Set();
+for (const f of [...listFiles('resources/views', /\.php$/), ...listFiles('app', /\.php$/), 'public/assets/js/main.js', ...listFiles('public/assets/js/vendor-src', /-init\.js$/)]) {
+    for (const m of readFileSync(f, 'utf8').matchAll(/var\(\s*(--[\w-]+)/g)) outsideReads.add(m[1]);
+}
+function dropUnreadCustomProperties(css) {
+    const root = postcss.parse(css);
+    for (let pass = 0; pass < 5; pass++) {
+        const read = new Set(outsideReads);
+        root.walkDecls((d) => { for (const m of d.value.matchAll(/var\(\s*(--[\w-]+)/g)) read.add(m[1]); });
+        let removed = 0;
+        root.walkDecls((d) => { if (d.prop.startsWith('--') && !read.has(d.prop)) { d.remove(); removed++; } });
+        if (!removed) break;
+    }
+    root.walkRules((r) => { if (!r.nodes || !r.nodes.length) r.remove(); });
+    root.walkAtRules((a) => { if (['media', 'supports', 'layer'].includes(a.name) && (!a.nodes || !a.nodes.length)) a.remove(); });
+    return root.toString();
+}
+
 const launch = () => puppeteer.launch({ executablePath: chromePath, headless: true, args: ['--no-sandbox'] });
 let browser = await launch();
 const outDir = 'public/assets/css/pages';
@@ -268,6 +298,7 @@ for (const [name, cfg] of Object.entries(PAGES)) {
     let css = kept.map((k) => (typeof k === 'string' ? k : (auxUsed(k.text) ? k.text : ''))).join('')
         .replace(/url\((["']?)\.\.\//g, 'url($1/assets/');
     css = optionalForPreloaded(css);
+    css = dropUnreadCustomProperties(css);
     if (minify) { css = (await minify(css, { loader: 'css', minify: true, legalComments: 'none' })).code; }
     // L'empreinte de app.min.css permet à un test de détecter une feuille sur mesure restée en retard après `npm run build`.
     css = `/*h:${cssHash}*/` + css;

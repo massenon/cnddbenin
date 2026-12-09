@@ -1,7 +1,7 @@
 # Performance du front public
 
 ## Assets (sources et build)
-- Sources : `public/assets/css/{fonts,libraries,style,icons,a11y}.css` et `public/assets/js/{jquery-3.7.1.min,plugins,main}.js`.
+- Sources : `public/assets/css/{fonts,libraries,style,icons,a11y}.css` et `public/assets/js/{jquery-3.7.1.min,main}.js` et `public/assets/js/vendor-src/`.
 - Build : `npm install && npm run build` (`scripts/build-front-assets.mjs`) produit `public/assets/css/app.min.css` (concaténé, purgé avec PurgeCSS et minifié) et `public/assets/js/app.min.js` (minifié, chargé en `defer`).
 - **À relancer après toute modification d'un fichier source**, puis déployer les deux fichiers `app.min.*` (l'URL porte `?v=filemtime`, le cache navigateur est donc invalidé automatiquement).
 - Si une classe CSS est ajoutée dynamiquement (PHP/JS) sous une forme que PurgeCSS ne peut pas lire, l'ajouter à la liste blanche (`safelist`) du script.
@@ -34,17 +34,19 @@ Après modification : `php artisan config:clear`.
 Livewire envoie `Cache-Control: no-store` sur toute page contenant un composant. Le middleware `AllowBackForwardCache` rétablit le cache de navigation (bfcache) sur les pages publiques en lecture seule ; l'administration garde `no-store`.
 
 ## JavaScript (chargement à la demande)
-Seuls jQuery et `main.js` (`app.min.js`, 96 Ko, 33 Ko compressé) sont chargés avec la page. Le reste arrive quand la page en a besoin :
+Seul `main.js` (`app.min.js`, **7 Ko**, JavaScript natif : menu mobile, sous-menus, barre collante, retour en haut, carrousels et galerie à déclencher) est chargé avec la page. **jQuery n'est plus chargé avec la page** : il n'est téléchargé (`vendor/jquery.min.js`, 88 Ko) qu'avec Slick ou Magnific Popup, qui en dépendent. Le reste arrive quand la page en a besoin :
 
 | Bibliothèque | Fichier | Quand elle se charge |
 |---|---|---|
 | Bootstrap JS (Popper inclus) : menus mobiles, accordéons, onglets | `assets/js/vendor/bootstrap.min.js` | À l'inactivité du navigateur après le chargement, ou au premier clic sur un élément `data-bs-toggle` (le clic est mis en attente puis rejoué) |
-| Slick (carrousels) | `assets/js/vendor/slick.min.js` | Carrousel visible à l'ouverture : à l'inactivité (la première diapositive est déjà affichée par le CSS) ; carrousel plus bas : à 600 px de l'écran |
-| Magnific Popup (galerie) | `assets/js/vendor/magnific.min.js` | Pages avec galerie seulement : à l'inactivité ou au premier clic sur une image |
+| jQuery + Slick + initialisation des carrousels (`vendor-src/carousel-init.js`) | `assets/js/vendor/jquery.min.js` puis `slick.min.js` | Carrousel visible à l'ouverture : à l'inactivité (la première diapositive est déjà affichée par le CSS) ; carrousel plus bas : à 600 px de l'écran |
+| jQuery + Magnific Popup + initialisation de la galerie (`vendor-src/gallery-init.js`) | `assets/js/vendor/jquery.min.js` puis `magnific.min.js` | Pages avec galerie seulement : au premier clic sur une image (le clic est rejoué) |
 | Livewire + Alpine (~150 Ko) | route Livewire | Au premier geste (toucher, clic, clavier, focus), quand un formulaire approche de l'écran (400 px), ou pour rejouer un clic/envoi arrivé trop tôt. Téléchargement discret (prefetch) à l'inactivité. Voir `partials/front/livewire-lazy.blade.php` |
 | Google Analytics | `googletagmanager.com` | Au premier geste ou 6 s après le chargement (la file `gtag()` est prête tout de suite) |
 
 jQuery Nice Select est supprimé : aucun `<select>` public ne l'utilisait. Les sources des bibliothèques sont dans `assets/js/vendor-src/`, le build (`npm run build`) produit `app.min.js` et `vendor/*.min.js`. Ajouter un composant qui a besoin de Livewire dès l'ouverture de la page (par exemple `wire:init` ou `wire:poll`) demande de charger Livewire immédiatement dans le partial.
+
+Si un nouveau code a besoin de jQuery, le placer dans un fichier `vendor-src/*-init.js` ajouté à `slick` ou `magnific` dans `scripts/build-front-assets.mjs` (et `CNDD_DEPS` dans `main.js`), jamais dans `main.js`.
 
 Historique : `plugins.js` ne contenait plus que 5 bibliothèques (bundle 356 Ko → 240 Ko). Il est maintenant découpé (ci-dessus).
 
@@ -91,3 +93,6 @@ Les polices préchargées par le layout (Fira Sans 500 et 700, Roboto variable) 
 - Commentaires HTML retirés des vues publiques (ils étaient envoyés au navigateur) ; utiliser `{{-- --}}`.
 - Enveloppes inutiles retirées : `row > col-12 text-center` des titres de page (remplacé par un seul `div.text-center`), enveloppes `row/col-12/d-flex` de la barre du haut, `span.social-text` vide. Les autres fusions testées sont **à ne pas refaire** : fusionner `.footer-widget-*` avec la colonne (`.footer [class*=footer-widget]` ajoute 30 px de marge) ou retirer `row > col-12` autour d'un carrousel Slick (+40 px de hauteur) change la mise en page.
 - Le DOM est déjà proche du minimum : le menu mobile est exclu du rendu (`content-visibility`), les sections sous la ligne de flottaison sont différées, et ce qui est masqué en CSS (barre du haut sous 1200 px, diapositives de carrousel non initialisées) est du contenu réel.
+
+## Allègement des feuilles sur mesure (propriétés personnalisées)
+`dropUnreadCustomProperties` (`scripts/build-critical-css.mjs`) retire de chaque feuille les propriétés personnalisées (`--bs-*`...) qu'aucun `var()` ne lit (ni dans les feuilles, ni dans les vues, composants PHP ou scripts du front) : le thème Bootstrap en déclare plus de 300 sur `:root`, la plupart inutiles. Si une classe ou un contenu saisi en administration utilise `var(--bs-...)` dans un attribut `style`, la propriété est conservée tant que la vue la cite ; pour un contenu venant de la base, citer la propriété dans une vue ou retirer l'étape.
