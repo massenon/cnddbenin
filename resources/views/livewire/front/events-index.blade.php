@@ -26,7 +26,7 @@
             <div class="post-item">
               <div class="post-img">
                 <div class="post-meta-cat"><span>{{ strtoupper($event->type) }}</span></div>
-                <img src="{{ asset('storage/'.$event->banner) }}" @imgsize('storage/'.$event->banner) @srcset('storage/'.$event->banner, '(max-width: 576px) 100vw, (max-width: 992px) 50vw, 400px') alt="{{ $event->title }}" title="{{ $event->title }}" loading="lazy" decoding="async">
+                <img src="{{ asset('storage/'.$event->banner) }}" @imgsize('storage/'.$event->banner) @srcset('storage/'.$event->banner, '(max-width: 576px) 100vw, (max-width: 992px) 50vw, 400px') alt="{{ $event->title }}" title="{{ $event->title }}" @if($loop->first) fetchpriority="high" @else loading="lazy" @endif decoding="async">
               </div>
               <div class="post-body">
                 <h2 class="post-title">

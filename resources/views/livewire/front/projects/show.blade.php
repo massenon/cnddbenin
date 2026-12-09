@@ -102,7 +102,7 @@
 
               </div><!-- /.col-md-6 -->
               <div class="col-sm-12 col-md-6">
-                <img src="{{ asset('storage/'.$project->thumbnail) }}" @imgsize('storage/'.$project->thumbnail) @srcset('storage/'.$project->thumbnail, '(max-width: 992px) 100vw, 800px') alt="{{ $project->title }}" title="{{ $project->title }}" loading="lazy" decoding="async">
+                <img src="{{ asset('storage/'.$project->thumbnail) }}" @imgsize('storage/'.$project->thumbnail) @srcset('storage/'.$project->thumbnail, '(max-width: 992px) 100vw, 800px') alt="{{ $project->title }}" title="{{ $project->title }}" fetchpriority="high" decoding="async">
               </div><!-- /.col-md-6 -->
             </div>
 

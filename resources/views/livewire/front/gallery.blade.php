@@ -30,7 +30,7 @@
               <a class="popup-gallery-item" href="{{ asset('storage/' . $imagePath) }}" aria-label="Agrandir la photo n°{{ $allImages->firstItem() + $index }} de la médiathèque">
                 <i class="fas fa-plus" aria-hidden="true"></i>
               </a>
-              <img src="{{ asset('storage/' . $imagePath) }}" @imgsize('storage/'.$imagePath) @srcset('storage/'.$imagePath, '(max-width: 576px) 100vw, (max-width: 992px) 50vw, 400px') alt="Photo n°{{ $allImages->firstItem() + $index }} de la médiathèque CNDD : action de terrain au Bénin" title="Photo n°{{ $allImages->firstItem() + $index }} de la médiathèque CNDD" loading="lazy" width="400" height="300" decoding="async">
+              <img src="{{ asset('storage/' . $imagePath) }}" @imgsize('storage/'.$imagePath) @srcset('storage/'.$imagePath, '(max-width: 576px) 100vw, (max-width: 992px) 50vw, 400px') alt="Photo n°{{ $allImages->firstItem() + $index }} de la médiathèque CNDD : action de terrain au Bénin" title="Photo n°{{ $allImages->firstItem() + $index }} de la médiathèque CNDD" @if($loop->first) fetchpriority="high" @else loading="lazy" @endif width="400" height="300" decoding="async">
             </div>
           </div>
           @empty

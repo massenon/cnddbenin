@@ -684,3 +684,24 @@ main section + section,
   content-visibility: auto;
   contain-intrinsic-size: auto 1100px;
 }
+
+/* Hauteurs de repli plus proches de la réalité pour les sections différées ci-dessus (moins de saut au défilement). */
+.blog-layout1 { contain-intrinsic-size: auto 1700px; }
+.blog-layout2 { contain-intrinsic-size: auto 1000px; }
+.fancybox-layout2 { contain-intrinsic-size: auto 1250px; }
+.footer { contain-intrinsic-size: auto 1600px; }
+@media (min-width: 992px) {
+  .blog-layout1 { contain-intrinsic-size: auto 1000px; }
+  .blog-layout2 { contain-intrinsic-size: auto 800px; }
+  .fancybox-layout2 { contain-intrinsic-size: auto 700px; }
+  .footer { contain-intrinsic-size: auto 830px; }
+}
+
+/* Performance : le menu mobile fermé est un panneau plein écran en `visibility:hidden`, qui reste pourtant mis en page
+   à chaque rendu (≈ la moitié du coût de mise en page de l'en-tête sur téléphone). content-visibility:hidden l'exclut du
+   rendu tant qu'il est fermé ; il reste invisible et hors de l'arbre d'accessibilité comme avant. */
+@media (max-width: 991.98px) {
+  .navbar .navbar-collapse:not(.menu-opened) {
+    content-visibility: hidden;
+  }
+}

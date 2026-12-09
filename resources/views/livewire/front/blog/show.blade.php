@@ -23,7 +23,7 @@
                 <div class="post-meta-cat">
                   <a href="{{ route('front.blog.index', ['category' => $post->category->slug]) }}">{{ $post->category->name }}</a>
                 </div>
-                <img src="{{ asset('storage/' . $post->image) }}" @imgsize('storage/'.$post->image) @srcset('storage/'.$post->image, '(max-width: 992px) 100vw, 800px') alt="{{ $post->title }}" title="{{ $post->title }}" loading="lazy" decoding="async">
+                <img src="{{ asset('storage/' . $post->image) }}" @imgsize('storage/'.$post->image) @srcset('storage/'.$post->image, '(max-width: 992px) 100vw, 800px') alt="{{ $post->title }}" title="{{ $post->title }}" fetchpriority="high" decoding="async">
               </div>
               <div class="post-body">
                 <div class="post-meta d-flex align-items-center mt-0 pt-0 border-0">

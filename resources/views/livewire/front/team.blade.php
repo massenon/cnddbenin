@@ -25,7 +25,7 @@
                 <div class="col-sm-6 col-md-4 col-lg-4">
                     <div class="member">
                         <div class="member-img">
-                            <img src="{{ $member->photo ? asset('storage/'.$member->photo) : asset('admin_assets/assets/images/avatar/avatar.png') }}" alt="{{ $member->full_name }}" title="{{ $member->full_name }}" loading="lazy" decoding="async">
+                            <img src="{{ $member->photo ? asset('storage/'.$member->photo) : asset('admin_assets/assets/images/avatar/avatar.png') }}" alt="{{ $member->full_name }}" title="{{ $member->full_name }}" @if($loop->first) fetchpriority="high" @else loading="lazy" @endif decoding="async">
                         </div>
                         <div class="member-info pt-0">
                             <div class="member-main-info">

@@ -49,7 +49,7 @@
                   <li class="feature-item"><p class="feature-title mb-0">Solutions Durables</p></li>
                 </ul>
 
-                <a href="{{ route('front.domains.show', $domain->slug) }}" class="btn btn-primary btn-link btn-underlined" aria-label="En savoir plus sur le domaine : {{ $domain->title }}">
+                <a href="{{ route('front.domains.show', $domain->slug) }}" class="btn btn-primary btn-link btn-underlined" aria-label="Plus d'infos sur le domaine : {{ $domain->title }}">
                   <span>Plus d'infos</span> <i class="icon-arrow-right-up" aria-hidden="true"></i>
                 </a>
               </div>

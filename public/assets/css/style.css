@@ -7405,6 +7405,7 @@ iframe {
   width: 100%;
   height: 100%;
   border-radius: 2px;
+  object-fit: cover;
 }
 .widget-post-item .widget-post-date {
   line-height: 1;

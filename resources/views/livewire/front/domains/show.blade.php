@@ -65,7 +65,7 @@
           
           <!-- Image principale du domaine (remplace la vidéo du modèle) -->
           <div class="video-banner mb-50 mt-30 rounded-3 overflow-hidden shadow-sm">
-            <img src="{{ $domain->image_url }}" @imgsize($domain->image_url) alt="{{ $domain->title }}" title="{{ $domain->title }}" class="w-100" style="object-fit: cover; max-height: 400px;" loading="lazy" decoding="async">
+            <img src="{{ $domain->image_url }}" @imgsize($domain->image_url) alt="{{ $domain->title }}" title="{{ $domain->title }}" class="w-100" style="object-fit: cover; max-height: 400px;" fetchpriority="high" decoding="async">
           </div><!-- /.video-banner -->
         </div><!-- /.text-block -->
 

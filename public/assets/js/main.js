@@ -231,8 +231,8 @@ $(function () {
         return loadVendor('bootstrap').then(function () { bootstrapReady = true; });
     }
     if ($('[data-bs-toggle], [data-bs-dismiss]').length) {
-        // 3 s après le chargement : ces ~25 Ko n'ont pas à concurrencer le rendu initial (le premier clic les charge de toute façon).
-        afterLoad(function () { setTimeout(function () { whenIdle(ensureBootstrap, 3000); }, 3000); });
+        // Aucun préchargement : ces ~25 Ko ne servent qu'au premier clic sur un menu, un accordéon ou un onglet (ci-dessous,
+        // le clic est mis en attente puis rejoué). Rien ne s'exécute donc pendant la mesure du chargement.
         // Clic avant le chargement : on le met en attente, on charge, puis on le rejoue (une seule fois).
         document.addEventListener('click', function (e) {
             if (bootstrapReady || e.__replayed) {
@@ -260,7 +260,7 @@ $(function () {
     function onScrollFrame() {
         scrollTicking = false;
         var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-        if ($win.width() >= 992) {
+        if (!isMobileMenu()) {
             $stickyNavbar.toggleClass('is-sticky', y > 150);
         }
         $scrollTopBtn.toggleClass('actived', y > 700);
@@ -271,7 +271,8 @@ $(function () {
             window.requestAnimationFrame(onScrollFrame);
         }
     }, {passive: true});
-    onScrollFrame();
+    // Premier calcul au prochain rendu (lire la position de défilement maintenant forcerait une mise en page immédiate).
+    window.requestAnimationFrame(onScrollFrame);
 
     // Retour en haut : défilement doux (sauf mouvement réduit) et focus déplacé sur le contenu principal.
     $scrollTopBtn.on('click', function () {
@@ -422,8 +423,8 @@ $(function () {
         });
 
         $carousel.slick({
-            prevArrow: '<button class="slick-prev" type="button" aria-label="Diapositive précédente">Précédent</button>',
-            nextArrow: '<button class="slick-next" type="button" aria-label="Diapositive suivante">Suivant</button>'
+            prevArrow: '<button class="slick-prev" type="button" aria-label="Précédent : diapositive précédente">Précédent</button>',
+            nextArrow: '<button class="slick-next" type="button" aria-label="Suivant : diapositive suivante">Suivant</button>'
         });
 
         $carousel.attr({
@@ -480,42 +481,47 @@ $(function () {
                 initCarousel(el);
             });
         };
-        var nearScreen = function (el) {
-            // On mesure la section qui contient le carrousel (sa boîte existe même quand son contenu est différé par
-            // content-visibility) : mesurer le carrousel lui-même forcerait la mise en page de toute la section.
-            var box = el.closest('section') || el;
-            return box.getBoundingClientRect().top < window.innerHeight * 1.5;
+        // Position du carrousel mesurée par IntersectionObserver (asynchrone) : getBoundingClientRect() forcerait une
+        // mise en page complète de la page pendant l'initialisation. Premier rappel = état à l'ouverture de la page.
+        var heroGo = function (el) {
+            // Carrousel d'ouverture (hero) : la première diapositive est déjà affichée par le CSS. Slick démarre
+            // au premier geste du visiteur, ou 10 s après le chargement : cela laisse le rendu initial et le
+            // chargement de l'image principale tranquilles (les diapositives suivantes ne sont téléchargées
+            // qu'à ce moment-là).
+            var go = function () { startCarousel(el); };
+            ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(function (ev) {
+                window.addEventListener(ev, go, {once: true, passive: true});
+            });
+            afterLoad(function () { setTimeout(function () { whenIdle(go, 1500); }, 10000); });
         };
-        var below = [];
-        carousels.forEach(function (el) {
-            if (nearScreen(el)) {
-                // Carrousel d'ouverture (hero) : la première diapositive est déjà affichée par le CSS. Slick démarre
-                // au premier geste du visiteur, ou 4 s après le chargement : cela laisse le rendu initial et le
-                // chargement de l'image principale tranquilles (les diapositives suivantes ne sont téléchargées
-                // qu'à ce moment-là).
-                var go = function () { startCarousel(el); };
-                ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(function (ev) {
-                    window.addEventListener(ev, go, {once: true, passive: true});
+        if ('IntersectionObserver' in window) {
+            // On observe la section qui contient le carrousel : sa boîte existe même quand son contenu est différé par content-visibility.
+            var boxes = new Map();
+            var belowObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        belowObserver.unobserve(entry.target);
+                        startCarousel(boxes.get(entry.target));
+                    }
                 });
-                afterLoad(function () { setTimeout(function () { whenIdle(go, 1500); }, 4000); });
-            } else {
-                below.push(el);
-            }
-        });
-        if (below.length) {
-            if ('IntersectionObserver' in window) {
-                var carouselObserver = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (entry) {
-                        if (entry.isIntersecting) {
-                            carouselObserver.unobserve(entry.target);
-                            startCarousel(entry.target);
-                        }
-                    });
-                }, {rootMargin: '600px 0px'});
-                below.forEach(function (el) { carouselObserver.observe(el); });
-            } else {
-                afterLoad(function () { below.forEach(startCarousel); });
-            }
+            }, {rootMargin: '600px 0px'});
+            var openObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    openObserver.unobserve(entry.target);
+                    if (entry.isIntersecting) {
+                        heroGo(boxes.get(entry.target));
+                    } else {
+                        belowObserver.observe(entry.target);
+                    }
+                });
+            }, {rootMargin: '0px 0px 50% 0px'});
+            carousels.forEach(function (el) {
+                var box = el.closest('section') || el;
+                boxes.set(box, el);
+                openObserver.observe(box);
+            });
+        } else {
+            afterLoad(function () { carousels.forEach(startCarousel); });
         }
     }
 
@@ -550,7 +556,7 @@ $(function () {
                 });
             });
         };
-        afterLoad(function () { setTimeout(function () { whenIdle(startMagnific, 3000); }, 3000); });
+        // Pas de préchargement : le premier clic sur une image charge la bibliothèque puis rejoue le clic (ci-dessous).
         document.addEventListener('click', function (e) {
             if (magnificReady || e.__replayed) {
                 return;
