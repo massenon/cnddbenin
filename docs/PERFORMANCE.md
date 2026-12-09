@@ -55,3 +55,33 @@ Historique : `plugins.js` ne contenait plus que 5 bibliothèques (bundle 356 Ko 
 
 ## Favicons
 `public/favicon.ico` (16/32/48/64), `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png`, `site.webmanifest` et `theme-color` (#1a5d1a). Le partial `resources/views/partials/favicons.blade.php` est inclus par le site, l'administration et les pages d'erreur. Un favicon personnalisé enregistré dans les réglages remplace seulement l'icône 32×32, et uniquement si le fichier existe.
+
+## CSS sur mesure par page (feuille en ligne)
+`app.min.css` (304 Ko, 47 Ko compressé) contient les règles de tout le site, alors qu'une page n'en utilise qu'environ 12 %. Le style et la mise en page de ces règles inutiles coûtaient 250 à 450 ms (mobile simulé). Chaque page publique a donc sa propre feuille, `public/assets/css/pages/<nom-de-route>.css` (par exemple `front.home.css`, `front.blog.show.css`), que `layouts/app.blade.php` insère en ligne dans le `<head>` : plus aucune feuille de style bloquante.
+
+**Repli sur la feuille complète `app.min.css`** (lien `<link rel="stylesheet">` habituel) pour : les pages d'erreur et toute route sans fichier (par exemple la page d'une offre d'emploi tant qu'aucune offre n'existe pour la mesure), et toute page affichée avec d'anciennes saisies ou des erreurs de validation (`$errors`, `old()`), pour qu'aucun message ne s'affiche sans style.
+
+**Ce que garde chaque feuille** (`scripts/build-critical-css.mjs`) :
+- les règles dont au moins un élément existe dans la page, à 390, 768 et 1350 px, après avoir fait défiler toute la page (états `:hover`, `:focus` et pseudo-éléments compris) ;
+- toutes les règles dont les classes figurent dans le gabarit Blade de la page, de la mise en page, des partiels et composants Livewire inclus et des vues de pagination : états vides, messages de succès ou d'erreur affichés par Livewire après un envoi, pagination ;
+- les classes d'état posées par les scripts (menu mobile `menu-opened`, `actived`, `show`, barre collante, validation `is-invalid`...), même absentes de la page au moment de la mesure ;
+- tout Slick (`.slick-*`, `carousel-*`) si la page contient un carrousel, et tout Magnific Popup (`.mfp-*`) si elle contient une galerie : ces composants s'initialisent après le chargement (jQuery à la demande), sans leurs règles la piste déborde et la page défile horizontalement ;
+- toutes les règles de balises seules (`h1`, `ul`, `table`, `blockquote`...) : le contenu riche saisi en administration peut en utiliser que la page mesurée n'a pas ;
+- les `@font-face`, `@keyframes` et `@property` utilisés par les règles gardées.
+
+Les pages de détail (`front.blog.show`, `front.projects.show`, `front.domains.show`, `front.page.show`, `front.jobs.show`) réunissent les règles de trois pages réelles, trouvées par les liens de la page d'index.
+
+**Régénérer** (obligatoire après `npm run build`, après toute modification d'un CSS source, d'un gabarit de page ou d'une classe posée par un script) :
+```
+npm i --no-save puppeteer-core            # une fois
+# site local qui répond, base de données remplie, par exemple depuis le dossier public/ :
+#   php -S 127.0.0.1:8140 ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php
+node scripts/build-critical-css.mjs http://127.0.0.1:8140                  # toutes les pages
+node scripts/build-critical-css.mjs http://127.0.0.1:8140 front.contact    # une ou plusieurs routes (séparées par des virgules)
+```
+Chrome est trouvé aux chemins usuels, sinon indiquer `CHROME_PATH`. Il faut des actualités, projets, domaines et pages statiques en base : sans eux la feuille de détail correspondante n'est pas générée (la page garde alors la feuille complète). Pour qu'une nouvelle page ait sa feuille, l'ajouter à `PAGES` en tête du script (route, chemin, gabarit). Les fichiers de `public/assets/css/pages/` sont versionnés ; aucune étape npm n'est nécessaire en production. Chaque fichier commence par l'empreinte de `app.min.css` (`/*h:…*/`) : le test `CriticalCssTest` échoue si `app.min.css` a changé sans régénération.
+
+**Vérifier après régénération** : `document.documentElement.scrollWidth <= clientWidth` à 390, 768 et 1350 px, et comparer les captures (page entièrement défilée) feuille sur mesure contre `app.min.css`, pixel par pixel.
+
+## Polices avec la feuille en ligne
+Les polices préchargées par le layout (Fira Sans 500 et 700, Roboto variable) sont déclarées `font-display: optional` **dans les feuilles sur mesure** (le script remplace `swap` ; `app.min.css` reste inchangé). Elles sont demandées dès le premier octet, en même temps que la feuille en ligne. Si l'une manque la courte période d'attente (réseau très lent, première visite), la page garde la police de repli au lieu de se remettre en page au remplacement : une mise en page complète de moins (trace Chrome ralentie 4x sur la liste des actualités : environ -17 % de temps de mise en page, alors que `block` est pire que `swap`) et aucun saut visuel. Les polices sont ensuite en cache, donc les visites suivantes affichent Fira Sans et Roboto. Les graisses non préchargées (Fira Sans 300 et 400) et les icônes gardent `swap`. Si une police est ajoutée ou retirée des `<link rel="preload" as="font">` du layout, mettre à jour `PRELOADED_FONTS` dans `scripts/build-critical-css.mjs` et régénérer.

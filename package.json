@@ -3,7 +3,8 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "node scripts/build-front-assets.mjs"
+        "build": "node scripts/build-front-assets.mjs",
+        "critical": "node scripts/build-critical-css.mjs"
     },
     "devDependencies": {
         "esbuild": "^0.25.0",

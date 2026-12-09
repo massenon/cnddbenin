@@ -50,8 +50,22 @@
     <link rel="preload" href="{{ asset('assets/fonts/web/Roboto-var.woff2') }}" as="font" type="font/woff2" crossorigin>
 
     {{-- CSS regroupé et minifié : fonts + libraries + style + icons + a11y (sources conservées ; voir `npm run build`).
-         Accessibilité (WCAG 2.2 AA) : focus visible, contrastes, cibles tactiles, mouvement réduit = a11y.css. --}}
+         Accessibilité (WCAG 2.2 AA) : focus visible, contrastes, cibles tactiles, mouvement réduit = a11y.css.
+         Feuille sur mesure de la page (scripts/build-critical-css.mjs, docs/PERFORMANCE.md) insérée en ligne : aucune requête
+         bloquante et seulement les règles utiles à la page. Une page sans fichier (erreurs, route non couverte) et toute page
+         affichée avec des erreurs de validation ou d'anciennes saisies gardent la feuille complète app.min.css. --}}
+    @php
+        $pageCssFile = ($routeName = request()->route()?->getName()) ? public_path('assets/css/pages/'.$routeName.'.css') : null;
+        $hasMessage = $errors->any() || session()->hasOldInput();
+        $pageCss = ($pageCssFile && ! $hasMessage && is_file($pageCssFile))
+            ? str_replace('url(/assets/', 'url('.asset('assets').'/', (string) file_get_contents($pageCssFile))
+            : null;
+    @endphp
+    @if($pageCss)
+    <style>{!! $pageCss !!}</style>
+    @else
     <link rel="stylesheet" href="{{ asset('assets/css/app.min.css') }}?v={{ filemtime(public_path('assets/css/app.min.css')) }}">
+    @endif
 
     @stack('head')
 
