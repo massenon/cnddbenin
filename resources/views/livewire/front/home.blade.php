@@ -8,9 +8,6 @@
         <link rel="preload" as="image" href="{{ asset($lcpPath) }}" @if($lcpSet) imagesrcset="{{ $lcpSet }}" imagesizes="100vw" @endif fetchpriority="high">
     @endpush
 
-    <!-- ============================
-        SLIDER HERO (Design Wastia Layout 2)
-    ============================== -->
     {{-- Le <h1> de la page reste hors du diaporama : les diapositives inactives sont masquées aux technologies d'assistance. --}}
     <h1 class="visually-hidden">CNDD Bénin – Protéger la nature, améliorer la vie</h1>
 
@@ -40,11 +37,11 @@
                     </a>
                     @endif
                   </div>
-                </div><!-- /.slide-content -->
-              </div><!-- /.col-xl-7 -->
-            </div><!-- /.row -->
-          </div><!-- /.container -->
-        </div><!-- /.slide-item -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
         @empty
         {{-- Aucune diapositive en base : slide par défaut (le <h1> de la page reste présent). --}}
         <div class="slide-item bg-overlay align-v-h">
@@ -67,8 +64,8 @@
           </div>
         </div>
         @endforelse
-      </div><!-- /.carousel -->
-    </section><!-- /.slider -->
+      </div>
+    </section>
 
 
     <section class="about-layout2 overflow-x-hidden pb-90" style="margin-bottom: 120px;">
@@ -78,7 +75,7 @@
                 <div class="heading-layout2">
                   <p class="heading-subtitle">Protéger la nature, améliorer la vie</p>
                   <h2 class="heading-title mb-50">Agir ensemble pour des communautés rurales résilientes et prospères</h2>
-                </div><!-- /heading -->
+                </div>
                 <div class="about-text">
                   <p class="color-primary-200 mb-30">
                     ONG Communautés Nature & Développement Durable (CNDD) travaille au quotidien pour bâtir un avenir où les communautés vivent dignement dans un environnement sain et protégé.
@@ -93,7 +90,7 @@
                     </a>
                   </div>
                 </div>
-              </div><!-- /.col-12 -->
+              </div>
               <div class="col-sm-12 col-md-12 col-lg-6 col-xl-7">
                 <div class="about-img">
                   <img src="{{ asset('assets/images/about/cnndd-ong-apropos.webp') }}" @srcset('assets/images/about/cnndd-ong-apropos.webp', '(max-width: 768px) 100vw, 50vw') alt="Communauté CNDD" title="Communauté CNDD" class="w-100" loading="lazy" decoding="async" width="550" height="650">
@@ -112,16 +109,13 @@
                         <p class="feature-title mb-0">Inclusion sociale et genre</p>
                       </li>
                     </ul>
-                  </div><!-- /.banner-statistics -->
+                  </div>
                 </div>
-              </div><!-- /.col-lg-6 -->
-            </div><!-- /.row -->
-          </div><!-- /.container -->
+              </div>
+            </div>
+          </div>
         </section>
 
-        <!-- ========================
-        Domaines d'Intervention
-    =========================== -->
     <section class="services-layout6 services-carousel services-carousel-wide bg-overlay bg-overlay-primary-200-gradient pb-90 overflow-x-hidden">
       <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/actions_cndd.webp') }}" @imgsize('assets/images/backgrounds/actions_cndd.webp') @srcset('assets/images/backgrounds/actions_cndd.webp', '100vw') loading="lazy" decoding="async" alt="Actions de terrain de CNDD Bénin pour la nature et les communautés" title="Actions de terrain de CNDD Bénin pour la nature et les communautés"></div>
       <div class="container" style="margin-top: -90px;">
@@ -131,8 +125,8 @@
               <p class="heading-subtitle color-secondary">Nos Domaines d'Intervention</p>
               <h2 class="heading-title">Des solutions concrètes pour un développement durable au Bénin</h2>
             </div>
-          </div><!-- /.col-xl-6 -->
-        </div><!-- /.row -->
+          </div>
+        </div>
         <div class="row">
           <div class="col-12">
             <div class="slick-carousel carousel-container carousel-dots-secondary"
@@ -148,14 +142,14 @@
                     <a href="{{ route('front.domains.show', $domain->slug) }}">{{ $domain->title }}</a>
                   </h3>
                   <p class="service-desc">{{ $domain->description }}</p>
-                </div><!-- /.service-body -->
+                </div>
                 <span class="service-category">Impact CNDD</span>
-              </div><!-- /.service-item -->
+              </div>
               @endforeach
 
-            </div><!-- /.carousel -->
-          </div><!-- /.col-12 -->
-        </div><!-- /.row -->
+            </div>
+          </div>
+        </div>
         <div class="row align-items-center">
           <div class="col-12 col-xl-6 offset-xl-3 text-center">
             <p class="px-xl-5 fw-bold color-white mt-40 mb-0">
@@ -164,10 +158,10 @@
                 <span>Voir tous nos domaines</span> <i class="icon-arrow-right-up" aria-hidden="true"></i>
               </a>
             </p>
-          </div><!-- /.col-xl-6 -->
-        </div><!-- /.row -->
-      </div><!-- /.container -->
-    </section><!-- /.Services Layout 6 -->
+          </div>
+        </div>
+      </div>
+    </section>
 
 
 <section class="banner-layout7 section-with-space-end pt-140 pb-0">
@@ -191,7 +185,7 @@
                 <p class="feature-title mb-0">Résilience des riverains</p>
               </li>
             </ul>
-          </div><!-- /.banner-statistics -->
+          </div>
         </div>
       </div>
       <div class="col-sm-12 col-md-12 col-lg-5 col-xl-6 order-1 order-xl-2">
@@ -228,12 +222,12 @@
           @foreach(\App\Models\Partner::all() as $partner)
           <div class="client">
             <img src="{{ asset('storage/'.$partner->logo) }}" @imgsize('storage/'.$partner->logo) @srcset('storage/'.$partner->logo, '160px') alt="{{ $partner->name }}" title="{{ $partner->name }}" loading="lazy" decoding="async">
-          </div><!-- /.client -->
+          </div>
           @endforeach
-        </div><!-- /.carousel -->
-      </div><!-- /.col-xl-8 -->
-    </div><!-- /.row -->
-  </div><!-- /.container -->
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 
@@ -251,18 +245,17 @@
             <span> Explorer tous nos projets</span>
             <i class="icon-arrow-right-up" aria-hidden="true"></i>
           </a>
-        </div><!-- /.heading-layout2 -->
-      </div><!-- /.col-xl-4 -->
+        </div>
+      </div>
       <div class="col-sm-12 col-md-12 col-lg-8 col-xl-8">
         <div class="slick-carousel carousel-container carousel-dots-secondary"
           data-carousel-label="Projets en cours" data-slick='{"slidesToShow": 3, "slidesToScroll": 3, "arrows": false, "dots": true, "responsive": [ {"breakpoint": 992, "settings": {"slidesToShow": 2}}, {"breakpoint": 767, "settings": {"slidesToShow": 1}}, {"breakpoint": 480, "settings": {"slidesToShow": 1}}]}'>
           
           @foreach(\App\Models\Project::where('status', 'En cours')->get() as $project)
-          <!-- Projet Item -->
           <div class="service-item">
             <div class="service-img">
               <img src="{{ asset('storage/'.$project->thumbnail) }}" @imgsize('storage/'.$project->thumbnail) @srcset('storage/'.$project->thumbnail, '(max-width: 576px) 100vw, (max-width: 992px) 50vw, 400px') alt="{{ $project->title }}" title="{{ $project->title }}" loading="lazy" decoding="async">
-            </div><!-- /.service-img -->
+            </div>
             <div class="service-body mb-3" style="margin-top: 20px;">
               <h3 class="service-title">
                 <a href="{{ route('front.projects.show', $project->public_slug) }}">{{ $project->title }}</a>
@@ -273,17 +266,17 @@
                 <span>Détails du projet</span>
                 <i class="icon-arrow-right-up" aria-hidden="true"></i>
               </a>
-            </div><!-- /.service-body -->
-          </div><!-- /.service-item -->
+            </div>
+          </div>
           @endforeach
 
-        </div><!-- /.carousel -->
-      </div><!-- /.col-xl-8 -->
-    </div><!-- /.row -->
-  </div><!-- /.container-fluid -->
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="section-secondary-bg bg-overlay bg-overlay-primary-gradient">
     <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/projects_cndd.webp') }}" @imgsize('assets/images/backgrounds/projects_cndd.webp') @srcset('assets/images/backgrounds/projects_cndd.webp', '100vw') loading="lazy" decoding="async" alt="Projets de conservation et de développement durable de CNDD Bénin" title="Projets de conservation et de développement durable de CNDD Bénin"></div>
-  </div><!-- /.section-secondary-bg -->
+  </div>
 </section>
 
 
@@ -336,15 +329,12 @@
     <div class="row">
       <div class="col-sm-12 col-md-12 col-lg-6 d-none d-lg-block">
         <div class="work-process-banner-wrap sticky-top">
-          <!-- Image 1 & 2 (Liées à l'étape 1) : Éducation et enfants -->
           <div class="work-process-banner active" data-target="1">
             <img src="{{ asset('assets/images/banners/planting_kids.webp') }}" @srcset('assets/images/banners/planting_kids.webp', '(max-width: 768px) 100vw, 50vw') class="image" alt="Éducation environnementale" title="Éducation environnementale" loading="lazy" decoding="async" width="720" height="1280">
           </div>
-          <!-- Image 3, 4 & 5 (Liées à l'étape 2) : Pose de caméras en forêt -->
           <div class="work-process-banner" data-target="2">
             <img src="{{ asset('assets/images/banners/research_field.webp') }}" @srcset('assets/images/banners/research_field.webp', '(max-width: 768px) 100vw, 50vw') class="image" alt="Suivi scientifique par caméra" title="Suivi scientifique par caméra" loading="lazy" decoding="async" width="810" height="1080">
           </div>
-          <!-- images représentatives de l'ONG (Liées aux étapes 3 et 4) -->
           <div class="work-process-banner" data-target="3">
             <img src="{{ asset('assets/images/banners/community_dialogue.webp') }}" @srcset('assets/images/banners/community_dialogue.webp', '(max-width: 768px) 100vw, 50vw') class="image" alt="Dialogue communautaire et genre" title="Dialogue communautaire et genre" loading="lazy" decoding="async" width="960" height="1280">
           </div>
@@ -367,7 +357,6 @@
           </div>
         </div>
 
-        <!-- Étape 1 : Correspond aux images avec les enfants -->
         <div class="work-process-text" data-target="1">
           <div class="process-item d-flex">
             <span class="process-number">01</span>
@@ -379,7 +368,6 @@
           </div>
         </div>
 
-        <!-- Étape 2 : Correspond aux images avec les caméras dans la forêt -->
         <div class="work-process-text" data-target="2">
           <div class="process-item d-flex">
             <span class="process-number">02</span>
@@ -391,7 +379,6 @@
           </div>
         </div>
 
-        <!-- Étape 3 : Inspiré des statuts (Objectifs 7 et 8) -->
         <div class="work-process-text" data-target="3">
           <div class="process-item d-flex">
             <span class="process-number">03</span>
@@ -403,7 +390,6 @@
           </div>
         </div>
 
-        <!-- Étape 4 : Inspiré des statuts (Vision et Mission) -->
         <div class="work-process-text" data-target="4">
           <div class="process-item d-flex">
             <span class="process-number">04</span>
@@ -489,7 +475,6 @@
 
 
 <section class="work-process-layout2 section-with-space-start pt-140 pb-0 bg-overlay">
-  <!-- Recommandation : Utilisez ici une photo de la foule d'enfants sous l'arbre comme fond -->
   <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/process_cndd.webp') }}" @imgsize('assets/images/backgrounds/process_cndd.webp') @srcset('assets/images/backgrounds/process_cndd.webp', '100vw') loading="lazy" decoding="async" alt="Éducation Environnementale Bénin" title="Éducation Environnementale Bénin"></div>
   <div class="container-fluid" style="margin-bottom: 70px;">
     <div class="row">
@@ -535,14 +520,14 @@
                   <div class="process-item">
                     <h3 class="process-title">Transmettre par l'image</h3>
                     <p class="process-desc">Nous utilisons des supports visuels simples pour capter l'attention des enfants et leur apprendre à reconnaître les espèces menacées de leur région.</p>
-                    <div class="process-icon"><i class="fi fi-rr-eye" aria-hidden="true"></i></div> <!-- Icône visuelle -->
+                    <div class="process-icon"><i class="fi fi-rr-eye" aria-hidden="true"></i></div>
                   </div>
                 </div>
                 <div class="tab-pane fade" id="step3">
                   <div class="process-item">
                     <h3 class="process-title">Donner la parole aux jeunes</h3>
                     <p class="process-desc">L'apprentissage est bilatéral. Nous encourageons les enfants à s'exprimer, à poser des questions et à s'approprier les enjeux écologiques.</p>
-                    <div class="process-icon"><i class="fi fi-rr-comment" aria-hidden="true"></i></div> <!-- Icône dialogue -->
+                    <div class="process-icon"><i class="fi fi-rr-comment" aria-hidden="true"></i></div>
                   </div>
                 </div>
                 <div class="tab-pane fade" id="step4">
@@ -577,7 +562,6 @@
     <div class="row">
       <div class="col-12">
         <div class="fancybox-wrap d-flex flex-wrap">
-          <!-- Item 1 -->
           <div class="fancybox-item">
             <div class="fancybox-body">
               <h3 class="fancybox-title">Préservation des Écosystèmes</h3>
@@ -587,7 +571,6 @@
               </a>
             </div>
           </div>
-          <!-- Item 2 -->
           <div class="fancybox-item">
             <div class="fancybox-body">
               <h3 class="fancybox-title">Agriculture Résiliente</h3>
@@ -597,7 +580,6 @@
               </a>
             </div>
           </div>
-          <!-- Item 3 -->
           <div class="fancybox-item">
             <div class="fancybox-body">
               <h3 class="fancybox-title">Résilience Climatique</h3>
@@ -607,7 +589,6 @@
               </a>
             </div>
           </div>
-          <!-- Item 4 -->
           <div class="fancybox-item">
             <div class="fancybox-body">
               <h3 class="fancybox-title">Inclusion & Équité</h3>

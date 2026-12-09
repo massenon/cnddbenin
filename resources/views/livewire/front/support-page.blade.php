@@ -1,7 +1,4 @@
 <div>
-    <!-- ========================
-       page title 
-    =========================== -->
     <section class="page-title-layout1 page-title-light text-center bg-overlay">
       <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" @imgsize('assets/images/page-titles/banner-page-cndd.webp') @srcset('assets/images/page-titles/banner-page-cndd.webp', '100vw') alt="Forêt béninoise et communautés : bannière de CNDD Bénin" title="Forêt béninoise et communautés : bannière de CNDD Bénin"></div>
       <div class="container">
@@ -23,7 +20,6 @@
     <section class="pb-80">
       <div class="container">
         <div class="row">
-          <!-- Sidebar Info -->
           <div class="col-sm-12 col-md-12 col-lg-4">
             <aside class="sidebar has-marign-end sticky-top mb-50">
               <div class="widget widget-banner bg-overlay bg-overlay-primary overflow-hidden rounded-1">
@@ -53,7 +49,6 @@
             </aside>
           </div>
 
-          <!-- Formulaire de Don -->
           <div class="col-sm-12 col-md-12 col-lg-8">
             <div class="contact-panel">
               @if($success)
@@ -76,7 +71,6 @@
                 </div>
 
                 <div class="row">
-                  <!-- Sélection du Montant : les boutons modifient l'état côté navigateur (aucun aller-retour serveur par clic) -->
                   <div class="col-sm-12 mb-4">
                     <div id="donation-amount-label" class="form-label fw-bold">Montant du don (FCFA) <span class="text-danger" aria-hidden="true">*</span></div>
                     <div class="amount-buttons mb-3" role="group" aria-labelledby="donation-amount-label">

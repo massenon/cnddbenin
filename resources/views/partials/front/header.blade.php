@@ -7,8 +7,6 @@
 <header class="header header-layout3">
     <div class="header-topbar">
         <div class="container-fluid">
-            <div class="row align-items-center">
-                <div class="col-12">
                     <div class="d-flex align-items-center justify-content-between">
                         <ul class="contact-list d-flex flex-wrap align-items-center list-unstyled mb-0">
                             <li>
@@ -31,20 +29,16 @@
                                 </a>
                             </li>
                             @endif
-                        </ul><!-- /.contact-list -->
+                        </ul>
                         <p class="promo-text color-white mb-0 d-none d-xl-block">{{ $settings['slogan'] ?? 'Protéger la nature, améliorer la vie.' }}. Rejoignez-nous !</p>
-                        <div class="d-flex align-items-center">
-                            <ul class="social-icons list-unstyled mb-0">
-                                @if(!empty($socials['fb'])) <li><a href="{{ $socials['fb'] }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook (nouvel onglet)"><i class="icon-facebook" aria-hidden="true"></i><span class="social-text"></span></a></li> @endif
-                                @if(!empty($socials['tw'])) <li><a href="{{ $socials['tw'] }}" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) (nouvel onglet)"><i class="icon-twitter" aria-hidden="true"></i><span class="social-text"></span></a></li> @endif
-                                @if(!empty($socials['ln'])) <li><a href="{{ $socials['ln'] }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (nouvel onglet)"><i class="icon-linkedin" aria-hidden="true"></i><span class="social-text"></span></a></li> @endif
-                            </ul><!-- /.social-icons -->
-                        </div>
+                        <ul class="social-icons list-unstyled mb-0">
+                                @if(!empty($socials['fb'])) <li><a href="{{ $socials['fb'] }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook (nouvel onglet)"><i class="icon-facebook" aria-hidden="true"></i></a></li> @endif
+                                @if(!empty($socials['tw'])) <li><a href="{{ $socials['tw'] }}" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) (nouvel onglet)"><i class="icon-twitter" aria-hidden="true"></i></a></li> @endif
+                                @if(!empty($socials['ln'])) <li><a href="{{ $socials['ln'] }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (nouvel onglet)"><i class="icon-linkedin" aria-hidden="true"></i></a></li> @endif
+                        </ul>
                     </div>
-                </div><!-- /.col-12 -->
-            </div><!-- /.row -->
-        </div><!-- /.container -->
-    </div><!-- /.header-top -->
+        </div>
+    </div>
 
     <nav class="navbar navbar-expand-lg sticky-navbar" aria-label="Navigation principale">
         <div class="container-fluid">
@@ -120,14 +114,14 @@
                     <li class="nav-item">
                         <a href="{{ route('front.contact') }}" class="nav-item-link {{ request()->routeIs('front.contact') ? 'active' : '' }}" @if(request()->routeIs('front.contact')) aria-current="page" @endif>Contact</a>
                     </li>
-                </ul><!-- /.navbar-nav -->
+                </ul>
                 <ul class="header-actions d-flex align-items-center position-relative list-unstyled mb-0">
                     <li>
                         <a href="{{ route('front.donations') }}" class="btn btn-primary btn-contact">Nous soutenir</a>
                     </li>
                 </ul>
                 <button class="close-mobile-menu d-block d-lg-none" type="button" aria-label="Fermer le menu"><i class="fas fa-times" aria-hidden="true"></i></button>
-            </div><!-- /.navbar-collapse -->
+            </div>
             @if(!empty($settings['phone']))
             <div class="contact-area d-none d-xxl-flex align-items-center h-100 ml-30">
                 <a class="contact-phone d-flex align-items-center" href="tel:{{ preg_replace('/[^+0-9]/', '', $settings['phone']) }}">
@@ -139,6 +133,6 @@
                 </a>
             </div>
             @endif
-        </div><!-- /.container -->
+        </div>
     </nav>
 </header>

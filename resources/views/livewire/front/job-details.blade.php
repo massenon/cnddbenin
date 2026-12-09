@@ -20,7 +20,6 @@
     <section class="pt-80 pb-80">
       <div class="container">
         <div class="row">
-          <!-- Description de l'offre -->
           <div class="col-lg-8">
             <div class="text-block mb-50">
               <h2 class="text-block-title">Description du poste</h2>
@@ -29,7 +28,6 @@
               </div>
             </div>
 
-            <!-- FORMULAIRE DE CANDIDATURE (conforme job-apply) -->
             <div class="contact-panel p-4 p-md-5 bg-light rounded shadow-sm mt-5">
               @if($submitted)
                 <div role="status" class="alert alert-success border-0 p-4 text-center">
@@ -49,7 +47,6 @@
                   @error('form') <div class="alert alert-danger border-0 mb-30">{{ $message }}</div> @enderror
                 </div>
 
-                <!-- Infos de base -->
                 <div class="row g-3">
                     <div class="col-md-6"><div class="form-group">
                         <label for="job-surname">Nom <span class="text-danger" aria-hidden="true">*</span></label>
@@ -73,7 +70,6 @@
                     </div></div>
                 </div>
 
-                <!-- Parcours Académique -->
                 <h3 class="h6 mt-4 border-bottom pb-2">Parcours académique</h3>
                 @foreach($educations as $index => $edu)
                 <div class="row g-2 mb-3 bg-white p-2 rounded" wire:key="edu-{{ $index }}" role="group" aria-label="Diplôme n°{{ $index + 1 }}">
@@ -100,7 +96,6 @@
                 @endforeach
                 <button type="button" wire:click="addEducation" class="btn btn-sm btn-secondary mb-4">+ Ajouter un diplôme</button>
 
-                <!-- Expériences -->
                 <h3 class="h6 mt-2 border-bottom pb-2">Expériences professionnelles</h3>
                 @foreach($experiences as $index => $exp)
                 <div class="row g-2 mb-3 bg-white p-2 rounded" wire:key="exp-{{ $index }}" role="group" aria-label="Expérience n°{{ $index + 1 }}">
@@ -138,7 +133,6 @@
                 @endforeach
                 <button type="button" wire:click="addExperience" class="btn btn-sm btn-secondary mb-4">+ Ajouter une expérience</button>
 
-                <!-- Documents -->
                 <h3 class="h6 mt-2 border-bottom pb-2">Documents</h3>
                 <p class="small text-muted mb-2" id="job-files-help">CV et lettre de motivation : PDF, 3 Mo maximum. Pièce d'identité : PDF, JPG ou PNG, 2 Mo maximum.</p>
                 <div class="row g-3">
@@ -174,7 +168,6 @@
             </div>
           </div>
 
-          <!-- Sidebar Infos Offre -->
           <div class="col-lg-4">
             <aside class="sidebar has-marign-start sticky-top">
               <div class="widget widget-banner bg-overlay bg-overlay-primary p-4 rounded text-white">

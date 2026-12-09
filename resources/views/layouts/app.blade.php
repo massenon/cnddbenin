@@ -42,7 +42,6 @@
         </script>
     @endif
 
-    <!-- Polices auto-hébergées (plus d'appel à Google Fonts / Font Awesome) : préchargement des fontes du texte courant -->
     {{-- Fontes réellement affichées au premier rendu (Fira Sans 500/700 = titres et menu, Roboto variable 400-700 = texte) :
          préchargées en parallèle du CSS pour éviter une seconde mise en page au moment du remplacement de police. --}}
     <link rel="preload" href="{{ asset('assets/fonts/web/FiraSans-500.woff2') }}" as="font" type="font/woff2" crossorigin>

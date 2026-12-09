@@ -36,7 +36,6 @@
                 </div>
                 @include('partials.front.related-links', ['links' => \App\Support\InternalLinks::forPost($post)])
                 
-                <!-- Share & Tags -->
                 <div class="d-flex flex-wrap justify-content-between align-items-center border-top pt-30 mt-40">
                   <div class="blog-share">
                     <strong class="d-block mb-10 color-heading">Partager cet article :</strong>
@@ -49,7 +48,6 @@
               </div>
             </div>
 
-            <!-- Section Commentaires -->
             <div id="comments" class="blog-comments mb-70">
               <h2 class="blog-widget-title">{{ $post->comments->count() }} Commentaires</h2>
               <ul class="comments-list list-unstyled">
@@ -84,15 +82,12 @@
               </ul>
             </div>
 
-            <!-- Formulaire de commentaire Livewire -->
             @livewire('front.comment-form', ['postId' => $post->id])
 
           </div>
 
-          <!-- SIDEBAR -->
           <div class="col-sm-12 col-md-12 col-lg-4">
             <aside class="sidebar has-marign-start">
-              <!-- Recherche -->
               <div class="widget widget-search">
                 <h2 class="widget-title">Recherche</h2>
                 <div class="widget-content">
@@ -104,7 +99,6 @@
                 </div>
               </div>
               
-              <!-- Articles Récents -->
               <div class="widget widget-posts">
                 <h2 class="widget-title">Articles Récents</h2>
                 <div class="widget-content">
@@ -122,7 +116,6 @@
                 </div>
               </div>
 
-              <!-- Catégories -->
               <div class="widget widget-categories">
                 <h2 class="widget-title">Catégories</h2>
                 <div class="widget-content">

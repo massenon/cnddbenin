@@ -3,8 +3,7 @@
     <section class="page-title-layout1 page-title-light text-center bg-overlay">
       <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" @imgsize('assets/images/page-titles/banner-page-cndd.webp') @srcset('assets/images/page-titles/banner-page-cndd.webp', '100vw') alt="Forêt béninoise et communautés : bannière de CNDD Bénin" title="Forêt béninoise et communautés : bannière de CNDD Bénin"></div>
       <div class="container">
-        <div class="row">
-          <div class="col-12 text-center">
+        <div class="text-center">
             <h1 class="pagetitle-heading">Qui sommes-nous ?</h1>
             <p class="pagetitle-desc">{{ $settings['slogan'] ?? 'Protéger la nature, améliorer la vie' }}</p>
             <div class="d-flex flex-wrap align-items-center justify-content-center">
@@ -23,13 +22,9 @@
               </ol>
             </nav>
           </div>
-        </div>
       </div>
     </section>
 
-    <!-- ========================
-      About Layout 1 (Mission)
-    =========================== -->
     <section class="about-layout1 overflow-x-hidden pb-90">
       <div class="container">
         <div class="row align-items-center">
@@ -73,9 +68,6 @@
       </div>
     </section>
 
-    <!-- ========================
-      Banner Layout 4 (Vision)
-    =========================== -->
     <section class="banner-layout4 py-0">
       <div class="container-fluid px-0">
         <div class="row row-gutter-0 align-items-center bg-primary-300">
@@ -133,9 +125,6 @@
       </div>
     </section>
 
-    <!-- ========================
-     Domaines d'action (Ancien Pricing Layout 2)
-    =========================== -->
     <section class="pricing-layout2 pt-130">
       <div class="container">
         <div class="row">
@@ -147,7 +136,6 @@
           </div>
         </div>
         <div class="pricing-container">
-          <!-- Item 1 -->
           <div class="pricing-item d-flex">
             <div class="pricing-img">
               <div class="bg-img"><img src="{{ asset('assets/images/banners/agro-cndd.webp') }}" @imgsize('assets/images/banners/agro-cndd.webp') @srcset('assets/images/banners/agro-cndd.webp', '(max-width: 768px) 100vw, 50vw') loading="lazy" decoding="async" alt="Agriculture durable : techniques agroécologiques" title="Agriculture durable : techniques agroécologiques"></div>
@@ -164,7 +152,6 @@
               </div>
             </div>
           </div>
-          <!-- Item 2 -->
           <div class="pricing-item d-flex">
             <div class="pricing-img">
               <div class="bg-img"><img src="{{ asset('assets/images/banners/eco-cndd.webp') }}" @imgsize('assets/images/banners/eco-cndd.webp') @srcset('assets/images/banners/eco-cndd.webp', '(max-width: 768px) 100vw, 50vw') loading="lazy" decoding="async" alt="Préservation de l'environnement et de la faune" title="Préservation de l'environnement et de la faune"></div>

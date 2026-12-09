@@ -14,7 +14,6 @@
     <section class="pt-80 pb-80">
         <div class="container">
             <div class="row">
-                <!-- L'ONG -->
                 <div class="col-sm-6 col-lg-3 mb-4">
                     <h2 class="h5 text-primary border-bottom pb-2">L'ONG</h2>
                     <ul class="list-unstyled sitemap-links">
@@ -37,7 +36,6 @@
                     </ul>
                 </div>
 
-                <!-- Domaines -->
                 <div class="col-sm-6 col-lg-3 mb-4">
                     <h2 class="h5 text-primary border-bottom pb-2">Domaines</h2>
                     <ul class="list-unstyled sitemap-links">
@@ -48,7 +46,6 @@
                     </ul>
                 </div>
 
-                <!-- Projets -->
                 <div class="col-sm-6 col-lg-3 mb-4">
                     <h2 class="h5 text-primary border-bottom pb-2">Impact</h2>
                     <ul class="list-unstyled sitemap-links">
@@ -59,7 +56,6 @@
                     </ul>
                 </div>
 
-                <!-- Actualités, ressources et pages légales -->
                 <div class="col-sm-6 col-lg-3 mb-4">
                     <h2 class="h5 text-primary border-bottom pb-2">Actualités &amp; médias</h2>
                     <ul class="list-unstyled sitemap-links">

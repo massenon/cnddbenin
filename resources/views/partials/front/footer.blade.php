@@ -22,9 +22,9 @@
                             @if(!empty($socials['fb'])) <li><a href="{{ $socials['fb'] }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook (nouvel onglet)"><i class="social-icon icon-facebook" aria-hidden="true"></i></a></li> @endif
                             @if(!empty($socials['tw'])) <li><a href="{{ $socials['tw'] }}" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) (nouvel onglet)"><i class="social-icon icon-twitter" aria-hidden="true"></i></a></li> @endif
                             @if(!empty($socials['ln'])) <li><a href="{{ $socials['ln'] }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (nouvel onglet)"><i class="social-icon icon-linkedin" aria-hidden="true"></i></a></li> @endif
-                        </ul><!-- /.social-icons -->
-                    </div><!-- /.footer-widget-about -->
-                </div><!-- /.col-lg-3 -->
+                        </ul>
+                    </div>
+                </div>
                 
                 <div class="col-6 col-lg-2">
                     <div class="footer-widget-nav">
@@ -38,8 +38,8 @@
                                 <li><a href="{{ route('front.jobs.index') }}">Recrutement</a></li>
                             </ul>
                         </nav>
-                    </div><!-- /.footer-widget-content -->
-                </div><!-- /.col-lg-2 -->
+                    </div>
+                </div>
 
                 <div class="col-6 col-lg-2">
                     <div class="footer-widget-nav">
@@ -51,8 +51,8 @@
                                 @endforeach
                             </ul>
                         </nav>
-                    </div><!-- /.footer-widget-content -->
-                </div><!-- /.col-lg-2 -->
+                    </div>
+                </div>
 
                 <div class="col-6 col-lg-2">
                     <div class="footer-widget-nav">
@@ -68,8 +68,8 @@
                                 <li><a href="{{ route('front.events.index') }}">Événements</a></li>
                             </ul>
                         </nav>
-                    </div><!-- /.footer-widget-content -->
-                </div><!-- /.col-lg-2 -->
+                    </div>
+                </div>
 
                 <div class="col-6 col-lg-3">
                     <div class="footer-widget-contact">
@@ -95,10 +95,10 @@
                             </li>
                         </ul>
                     </div>
-                </div><!-- /.col-lg-3 -->
-            </div><!-- /.row -->
-        </div><!-- /.container -->
-    </div><!-- /.footer-primary -->
+                </div>
+            </div>
+        </div>
+    </div>
     
     <div class="footer-secondary">
         <div class="container">
@@ -119,8 +119,8 @@
                     <div class="copyright-text">
                         <span>&copy; {{ date('Y') }} CNDD ONG. Tous droits réservés.</span>
                     </div>
-                </div><!-- /.col-12 -->
-            </div><!-- /.row -->
-        </div><!-- /.container -->
-    </div><!-- /.footer-secondary -->
+                </div>
+            </div>
+        </div>
+    </div>
 </footer>

@@ -1,7 +1,4 @@
 <div>
-    <!-- ========================
-       page title 
-    =========================== -->
     <section class="page-title-layout4 page-title-light text-center bg-overlay bg-parallax">
       <div class="bg-img"><img src="{{ asset('storage/'.$project->thumbnail) }}" @imgsize('storage/'.$project->thumbnail) @srcset('storage/'.$project->thumbnail, '(max-width: 992px) 100vw, 800px') alt="{{ $project->title }}" title="{{ $project->title }}"></div>
       <div class="container">
@@ -17,9 +14,6 @@
       </div>
     </section>
 
-<!-- ========================
-        Breadcrumb
-    =========================== -->
     <section class="breadcrumb-area pt-20 pb-20 border-bottom bg-white">
       <div class="container">
         <div class="row">
@@ -31,39 +25,33 @@
                 <li class="breadcrumb-item active" aria-current="page">{{ $project->title }}</li>
               </ol>
             </nav>
-          </div><!-- /.col-12 -->
-        </div><!-- /.row -->
-      </div><!-- /.container -->
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- ========================
-        Project Details
-    =========================== -->
     <section class="pb-80 pt-60">
       <div class="container">
         <div class="row">
               <div class="col-sm-12 col-md-6">
-              <!-- Contexte et Enjeux -->
               <div class="row">
                 <div class="col-md-12 col-lg-8 offset-lg-2">
                   <div class="text-block mb-50">
                     <h2 class="text-block-title">Contexte et Enjeux</h2>
                     <p class="text-block-desc mb-20">{{ $project->description }}</p>
-                  </div><!-- /.text-block -->
-                </div><!-- /.col-lg-8 -->
-              </div><!-- /.row -->
+                  </div>
+                </div>
+              </div>
 
-              <!-- Objectifs du Projet -->
               <div class="row">
                 <div class="col-md-12 col-lg-8 offset-lg-2">
                   <div class="text-block mb-50">
                     <h2 class="text-block-title">Objectifs du Projet</h2>
                     <p class="text-block-desc mb-20">{{ $project->objectives }}</p>
-                  </div><!-- /.text-block -->
-                </div><!-- /.col-lg-8 -->
-              </div><!-- /.row -->
+                  </div>
+                </div>
+              </div>
 
-              <!-- Partenariat & Financement -->
               <div class="row">
                 <div class="col-md-12 col-lg-8 offset-lg-2">
                   <div class="text-block mb-50">
@@ -72,11 +60,10 @@
                       Ce projet est réalisé avec l'appui stratégique de de nos partenaires. 
                       Il s'inscrit dans notre volonté de renforcer la résilience locale à travers une gestion durable des ressources.
                     </p>
-                  </div><!-- /.text-block -->
-                </div><!-- /.col-lg-8 -->
-              </div><!-- /.row -->
+                  </div>
+                </div>
+              </div>
 
-              <!-- Accordéon pour les Zones d'intervention -->
               <div class="row">
                 <div class="col-md-12 col-lg-8 offset-lg-2">
                   <div class="accordion mb-50" id="accordionProject">
@@ -93,20 +80,19 @@
                                 </span>
                             @endforeach
                           </div>
-                        </div><!-- /.accordion-body -->
+                        </div>
                       </div>
-                    </div><!-- /.accordion-item -->
-                  </div><!-- /.accordion -->
-                </div><!-- /.col-lg-8 -->
-              </div><!-- /.row -->
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-              </div><!-- /.col-md-6 -->
+              </div>
               <div class="col-sm-12 col-md-6">
                 <img src="{{ asset('storage/'.$project->thumbnail) }}" @imgsize('storage/'.$project->thumbnail) @srcset('storage/'.$project->thumbnail, '(max-width: 992px) 100vw, 800px') alt="{{ $project->title }}" title="{{ $project->title }}" fetchpriority="high" decoding="async">
-              </div><!-- /.col-md-6 -->
+              </div>
             </div>
 
-        <!-- Galerie du Projet (Conservée et intégrée à la grille) -->
         @if($project->gallery && count($project->gallery) > 0)
         <div class="row mt-20">
             <div class="col-md-12 col-lg-8 offset-lg-2">
@@ -123,31 +109,27 @@
             </div>
         </div>
         @endif
-      </div><!-- /.container -->
+      </div>
     </section>
 
-    <!-- ========================
-        Autres Projets (Services Layout 1)
-    =========================== -->
     <section class="services-layout1 bg-gray-700 pt-80 pb-50">
       <div class="container">
         <div class="row">
           <div class="col-12">
             <div class="heading-layout1">
               <h2 class="heading-title mb-30">Autres Projets</h2>
-            </div><!-- /heading -->
-          </div><!-- /.col-12 -->
-        </div><!-- /.row -->
+            </div>
+          </div>
+        </div>
         <div class="row">
           @foreach(\App\Models\Project::where('id', '!=', $project->id)->latest()->take(2)->get() as $recent)
-          <!-- service item -->
           <div class="col-sm-12 col-md-12 col-lg-6">
             <div class="service-item d-flex shadow-sm">
               <div class="service-img">
                 <div class="bg-img">
                   <img src="{{ asset('storage/'.$recent->thumbnail) }}" @imgsize('storage/'.$recent->thumbnail) @srcset('storage/'.$recent->thumbnail, '(max-width: 576px) 100vw, (max-width: 992px) 50vw, 400px') loading="lazy" decoding="async" alt="{{ $recent->title }}" title="{{ $recent->title }}">
                 </div>
-              </div><!-- /.service-img -->
+              </div>
               <div class="service-body">
                 <div class="service-category">
                   <span>Projet CNDD</span>
@@ -163,16 +145,16 @@
                   <span>En savoir plus</span>
                   <i class="icon-arrow-right-up" aria-hidden="true"></i>
                 </a>
-              </div><!-- /.service-body -->
-            </div><!-- /.service-item -->
-          </div><!-- /.col-lg-6 -->
+              </div>
+            </div>
+          </div>
           @endforeach
-        </div><!-- /.row -->
+        </div>
         <div class="row"><div class="col-12">
           @include('partials.front.related-links', ['links' => \App\Support\InternalLinks::forProject($project)])
         </div></div>
-      </div><!-- /.container -->
-    </section><!-- /.Services Layout 1 -->
+      </div>
+    </section>
 
 
 </div>

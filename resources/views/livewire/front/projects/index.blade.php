@@ -2,8 +2,7 @@
     <section class="page-title-layout3 page-title-light text-center bg-overlay">
       <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" @imgsize('assets/images/page-titles/banner-page-cndd.webp') @srcset('assets/images/page-titles/banner-page-cndd.webp', '100vw') alt="Forêt béninoise et communautés : bannière de CNDD Bénin" title="Forêt béninoise et communautés : bannière de CNDD Bénin"></div>
       <div class="container">
-        <div class="row">
-          <div class="col-12 text-center">
+        <div class="text-center">
             <h1 class="pagetitle-heading">Nos projets sur le terrain</h1>
             <nav aria-label="Fil d'Ariane">
               <ol class="breadcrumb d-flex align-items-center justify-content-center mt-90 mb-0">
@@ -12,7 +11,6 @@
               </ol>
             </nav>
           </div>
-        </div>
       </div>
     </section>
 
@@ -20,7 +18,6 @@
       <div class="container">
         <div class="row">
           @forelse($projects as $project)
-          <!-- Projet Item -->
           <div class="col-sm-12 col-md-12 col-lg-6">
             <div class="service-item d-flex flex-column flex-sm-row shadow-sm rounded-4 mb-4 overflow-hidden bg-white">
               <div class="service-img" style="min-width: 200px;">

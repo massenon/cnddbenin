@@ -27,9 +27,6 @@
       </div>
     </section>
 
-    <!-- ========================= 
-      Testimonials layout 1
-      =========================  -->
     <section class="testimonials-layout1 carousel-section pb-100">
       <div class="container">
         <div class="row">
@@ -46,7 +43,6 @@
               data-slick='{"slidesToShow": 3, "slidesToScroll": 1, "arrows": false, "dots": true, "responsive": [ {"breakpoint": 992, "settings": {"slidesToShow": 2}}, {"breakpoint": 767, "settings": {"slidesToShow": 1}}]}'>
               
               @foreach($testimonials as $t)
-              <!-- Testimonial Item -->
               <div class="testimonial-item">
                 <div class="testimonial-rating" role="img" aria-label="Note : {{ (int) $t->rating }} sur 5">
                   @for($i=0; $i < $t->rating; $i++)

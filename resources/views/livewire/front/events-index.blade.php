@@ -3,12 +3,10 @@
     <section class="page-title-layout1 page-title-light bg-overlay text-center">
       <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" @imgsize('assets/images/page-titles/banner-page-cndd.webp') @srcset('assets/images/page-titles/banner-page-cndd.webp', '100vw') alt="Forêt béninoise et communautés : bannière de CNDD Bénin" title="Forêt béninoise et communautés : bannière de CNDD Bénin"></div>
       <div class="container">
-        <div class="row">
-          <div class="col-12 text-center">
+        <div class="text-center">
             <h1 class="pagetitle-heading">Événements & Webinaires</h1>
             <p class="pagetitle-desc">Conférences, webinaires et commémorations pour sensibiliser et mobiliser autour de la protection de la nature.</p>
           </div>
-        </div>
         <nav aria-label="Fil d'Ariane">
           <ol class="breadcrumb justify-content-center mb-0">
             <li class="breadcrumb-item"><a href="{{ route('front.home') }}">Accueil</a></li>
@@ -50,11 +48,9 @@
           </div>
           @endforelse
         </div>
-        <div class="row">
-            <div class="col-12 text-center">
+        <div class="text-center">
                 {{ $events->links() }}
             </div>
-        </div>
       </div>
     </section>
 </div>

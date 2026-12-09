@@ -1,10 +1,8 @@
 <div>
-    <!-- Page Title -->
     <section class="page-title-layout1 page-title-light text-center bg-overlay">
       <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" @imgsize('assets/images/page-titles/banner-page-cndd.webp') @srcset('assets/images/page-titles/banner-page-cndd.webp', '100vw') alt="Forêt béninoise et communautés : bannière de CNDD Bénin" title="Forêt béninoise et communautés : bannière de CNDD Bénin"></div>
       <div class="container">
-        <div class="row">
-          <div class="col-12 text-center">
+        <div class="text-center">
             <h1 class="pagetitle-heading">Nos partenaires et bailleurs</h1>
             <nav aria-label="Fil d'Ariane">
               <ol class="breadcrumb d-flex align-items-center justify-content-center mt-90 mb-0">
@@ -13,11 +11,9 @@
               </ol>
             </nav>
           </div>
-        </div>
       </div>
     </section>
 
-    <!-- Partenaires -->
     <section class="clients pt-120 pb-50">
       <div class="container">
         <div class="row">
@@ -54,13 +50,11 @@
         <div class="row">
           <div class="col-sm-12 col-md-3 col-lg-4 col-xl-6">
             <div class="banner-img h-100">
-              <!-- Recommandation : Utilisez une belle photo de l'équipe avec les communautés ou d'un reboisement -->
               <div class="bg-img"><img src="{{ asset('assets/images/banners/planting_kids.webp') }}" @imgsize('assets/images/banners/planting_kids.webp') @srcset('assets/images/banners/planting_kids.webp', '(max-width: 768px) 100vw, 50vw') loading="lazy" decoding="async" alt="Action terrain CNDD" title="Action terrain CNDD"></div>
             </div>
-          </div><!-- /.col-xl-6 -->
+          </div>
           <div class="col-sm-12 col-md-9 col-lg-8 col-xl-6">
             
-            <!-- Zone d'impact (remplace les avis clients) -->
             <div class="rating-area d-flex align-items-center">
 
               <div class="rating-content">
@@ -69,13 +63,11 @@
                   Des milliers d'arbres mis en terre, des espèces menacées protégées, et des communautés rurales devenues actrices de leur résilience.
                 </p>
               </div>
-            </div><!-- /.rating-area -->
+            </div>
 
-            <!-- Call to Action (Appel à l'engagement) -->
             <div class="contact-cta-wrap">
               <div class="contact-cta d-flex flex-column">
                 <div class="contact-avatar d-flex flex-fill">
-                  <!-- Icône adaptée au monde associatif (coeur ou utilisateurs) -->
                   <div class="phone-icon"><i class="icon-heart" aria-hidden="true"></i></div> 
                 </div>
                 <div class="contact-text">
@@ -85,12 +77,12 @@
                     <i class="icon-arrow-right-up" aria-hidden="true"></i>
                   </a>
                 </div>
-              </div><!-- /.contact-cta -->
-            </div><!-- /.contact-cta-wrap -->
+              </div>
+            </div>
 
-          </div><!-- /.col-xl-6 -->
-        </div><!-- /.row -->
-      </div><!-- /.container -->
-    </section><!-- /.contact layout 5 -->
+          </div>
+        </div>
+      </div>
+    </section>
 
 </div>

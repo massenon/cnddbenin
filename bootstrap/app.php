@@ -27,6 +27,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // En-têtes de sécurité sur tout le site (voir SecurityHeaders pour le détail)
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
 
+        // HTML des pages publiques allégé (espaces entre balises) : voir CompactHtml
+        $middleware->append(\App\Http\Middleware\CompactHtml::class);
+
     })
     ->withExceptions(function (Exceptions $exceptions) {
         // 404 : page publique (layout du site, noindex) hors de l'espace /admin ; l'admin garde errors/404.blade.php.

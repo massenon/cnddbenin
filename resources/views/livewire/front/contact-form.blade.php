@@ -1,6 +1,5 @@
 <div>
 
-    <!-- Content Section -->
     <section class="contact-layout1 pt-130">
       <div class="container">
         <div class="row">

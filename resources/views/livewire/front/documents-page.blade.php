@@ -1,10 +1,8 @@
 <div>
-    <!-- Page Title -->
     <section class="page-title-layout1 page-title-light text-center bg-overlay">
       <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" @imgsize('assets/images/page-titles/banner-page-cndd.webp') @srcset('assets/images/page-titles/banner-page-cndd.webp', '100vw') alt="Forêt béninoise et communautés : bannière de CNDD Bénin" title="Forêt béninoise et communautés : bannière de CNDD Bénin"></div>
       <div class="container">
-        <div class="row">
-          <div class="col-12 text-center">
+        <div class="text-center">
             <h1 class="pagetitle-heading">{{ $pageTitle }}</h1>
             <p class="pagetitle-desc">La CNDD s'engage dans une démarche de transparence totale envers ses partenaires, ses donateurs et les communautés locales.</p>
             <nav aria-label="Fil d'Ariane">
@@ -14,11 +12,9 @@
               </ol>
             </nav>
           </div>
-        </div>
       </div>
     </section>
 
-    <!-- Documents Grid -->
     <section class="services-layout4 pt-130 pb-100">
       <div class="container">
         <div class="row">
@@ -39,7 +35,7 @@
                 <a href="{{ asset('storage/' . $doc->file_path) }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-link btn-underlined" aria-label="Télécharger : {{ $doc->title }} (PDF, nouvel onglet)">
                   <span>Télécharger</span> <i class="icon-arrow-right-up" aria-hidden="true"></i>
                 </a>
-              </div><!-- /.service-body -->
+              </div>
               
               <div class="service-overlay bg-overlay bg-overlay-primary">
                 <div class="bg-img"><img src="{{ asset('assets/images/backgrounds/process_cndd.webp') }}" @imgsize('assets/images/backgrounds/process_cndd.webp') @srcset('assets/images/backgrounds/process_cndd.webp', '100vw') loading="lazy" decoding="async" alt="Méthode d'intervention de CNDD Bénin auprès des communautés" title="Méthode d'intervention de CNDD Bénin auprès des communautés"></div>

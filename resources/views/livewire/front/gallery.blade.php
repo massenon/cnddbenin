@@ -3,8 +3,7 @@
     <section class="page-title-layout1 page-title-light text-center bg-overlay">
       <div class="bg-img"><img src="{{ asset('assets/images/page-titles/banner-page-cndd.webp') }}" @imgsize('assets/images/page-titles/banner-page-cndd.webp') @srcset('assets/images/page-titles/banner-page-cndd.webp', '100vw') alt="Forêt béninoise et communautés : bannière de CNDD Bénin" title="Forêt béninoise et communautés : bannière de CNDD Bénin"></div>
       <div class="container">
-        <div class="row">
-          <div class="col-12 text-center">
+        <div class="text-center">
             <h1 class="pagetitle-heading">Médiathèque photos</h1>
             <p class="pagetitle-desc">Immersion visuelle au cœur de nos projets de conservation et de développement durable auprès des communautés locales du Bénin.</p>
             <nav aria-label="Fil d'Ariane">
@@ -14,13 +13,9 @@
               </ol>
             </nav>
           </div>
-        </div>
       </div>
     </section>
 
-    <!-- ========================
-     gallery 
-    =========================== -->
     <section class="gallery pt-130 pb-90">
       <div class="container">
         <div class="row">
