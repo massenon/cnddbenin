@@ -83,7 +83,7 @@
         @include('partials.front.footer')
     </div>
 
-    {{-- jQuery 3.7.1 + plugins + main.js regroupés et minifiés ; defer = ne bloque plus le rendu. --}}
+    {{-- main.js minifié (JavaScript natif, sans jQuery) ; defer = ne bloque plus le rendu. --}}
     <script src="{{ asset('assets/js/app.min.js') }}?v={{ filemtime(public_path('assets/js/app.min.js')) }}" defer></script>
     @include('partials.front.livewire-lazy')
 </body>

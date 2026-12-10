@@ -45,20 +45,20 @@ class LazyScriptsTest extends TestCase
     {
         $page = file_get_contents(public_path('assets/js/app.min.js'));
 
-        foreach (['jquery', 'bootstrap', 'slick', 'magnific'] as $name) {
+        foreach (['bootstrap', 'carousel', 'lightbox'] as $name) {
             $file = public_path("assets/js/vendor/{$name}.min.js");
             $this->assertFileExists($file);
-            $this->assertGreaterThan(10_000, filesize($file));
-            if ($name !== 'jquery') {
-                $this->assertFileExists(public_path("assets/js/vendor-src/{$name}.js"));
-            }
+            $this->assertGreaterThan(2_000, filesize($file));
+            $this->assertFileExists(public_path("assets/js/vendor-src/{$name}.js"));
+        }
+        foreach (['jquery', 'slick', 'magnific'] as $removed) {
+            $this->assertFileDoesNotExist(public_path("assets/js/vendor/{$removed}.min.js"));
         }
         $this->assertStringContainsString('vendor/', $page, 'main.js doit savoir charger les bibliothèques à la demande');
         $this->assertStringNotContainsString('jquery-nice-select', strtolower($page));
-        $this->assertStringNotContainsString('$.fn.slick', $page);
-        $this->assertStringNotContainsString('jQuery', $page, "jQuery n'est chargé qu'avec Slick ou Magnific Popup, jamais avec la page");
-        $this->assertStringContainsString('slickGoTo', (string) file_get_contents(public_path('assets/js/vendor/slick.min.js')));
-        $this->assertStringContainsString('magnificPopup', (string) file_get_contents(public_path('assets/js/vendor/magnific.min.js')));
+        $this->assertStringNotContainsString('jQuery', $page, 'plus aucun jQuery : carrousels et galerie sont natifs');
+        $this->assertStringContainsString('cnddInitCarousel', (string) file_get_contents(public_path('assets/js/vendor/carousel.min.js')));
+        $this->assertStringContainsString('cnddLightbox', (string) file_get_contents(public_path('assets/js/vendor/lightbox.min.js')));
         $this->assertLessThan(30_000, filesize(public_path('assets/js/app.min.js')), 'le bundle chargé avec la page doit rester léger');
         $this->assertFileDoesNotExist(public_path('assets/js/plugins.js'));
     }

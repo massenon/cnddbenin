@@ -15,8 +15,8 @@
     04- Images de fond (.bg-img) : gérées en CSS
     06- Effet de rotation des flèches au survol
     07- Bannières du processus (IntersectionObserver)
-    08- Carrousels (jQuery + Slick chargés à la demande)
-    09- Galerie (jQuery + Magnific Popup chargés à la demande)
+    08- Carrousels (script natif chargé à la demande)
+    09- Galerie (visionneuse native chargée à la demande)
 
     Les accordéons sont gérés nativement par Bootstrap Collapse (boutons avec aria-expanded) :
     aucun JavaScript spécifique n'est nécessaire.
@@ -24,13 +24,13 @@
 
 /*==========   Chargement à la demande des bibliothèques lourdes   ==========
    Seul ce fichier (sans jQuery) est chargé avec la page. Bootstrap JS (menus mobiles, accordéons, onglets),
-   jQuery + Slick (carrousels) et jQuery + Magnific Popup (galerie) sont chargés quand la page en a besoin :
+   le script des carrousels et celui de la visionneuse de la galerie (JavaScript natif, sans jQuery) sont chargés quand la page en a besoin :
    à l'inactivité du navigateur, à l'approche d'un carrousel, ou immédiatement au premier clic sur l'élément concerné.
    Cela retire ~230 Ko de JavaScript du chemin critique (moins de blocage du fil principal sur mobile). */
 var CNDD_SCRIPT = document.currentScript ? document.currentScript.src : '';
 var CNDD_VENDOR = {};
-// Bibliothèques qui en exigent d'autres (jQuery doit être exécuté avant Slick et Magnific Popup).
-var CNDD_DEPS = {slick: ['jquery'], magnific: ['jquery']};
+// Bibliothèques qui en exigent d'autres (aucune aujourd'hui : jQuery, Slick et Magnific Popup ont été remplacés par du JavaScript natif).
+var CNDD_DEPS = {};
 function loadVendor(name) {
     if (CNDD_VENDOR[name]) {
         return CNDD_VENDOR[name];
@@ -354,7 +354,7 @@ function afterLoad(fn) {
         }
 
         /*==========   08- Carrousels   ==========*/
-        // jQuery, Slick et le code d'initialisation (vendor-src/carousel-init.js) ne sont téléchargés qu'ici.
+        // Le script des carrousels (vendor-src/carousel.js, natif, ~4 Ko) n'est téléchargé qu'ici.
         var carousels = $$('.slick-carousel');
         if (carousels.length) {
             var startCarousel = function (el) {
@@ -362,7 +362,7 @@ function afterLoad(fn) {
                     return;
                 }
                 el.__cnddStarted = true;
-                loadVendor('slick').then(function () {
+                loadVendor('carousel').then(function () {
                     window.cnddInitCarousel(el);
                 });
             };
@@ -370,7 +370,7 @@ function afterLoad(fn) {
             // le chargement ; carrousel plus bas = quand il approche de l'écran. Position mesurée par
             // IntersectionObserver (asynchrone) : getBoundingClientRect() forcerait une mise en page complète.
             var heroGo = function (el) {
-                // Carrousel d'ouverture (hero) : la première diapositive est déjà affichée par le CSS. Slick démarre
+                // Carrousel d'ouverture (hero) : la première diapositive est déjà affichée par le CSS. Le carrousel démarre
                 // au premier geste du visiteur, ou 10 s après le chargement : cela laisse le rendu initial et le
                 // chargement de l'image principale tranquilles (les diapositives suivantes ne sont téléchargées
                 // qu'à ce moment-là).
@@ -411,30 +411,22 @@ function afterLoad(fn) {
             }
         }
 
-        /*==========   09- Galerie (Magnific Popup)   ==========*/
-        // Chargée seulement sur les pages qui ont une galerie, au premier clic sur une image (le clic est rejoué une
-        // fois la bibliothèque prête). jQuery, Magnific Popup et l'initialisation (vendor-src/gallery-init.js)
-        // ne sont téléchargés qu'à ce moment-là.
+        /*==========   09- Galerie (visionneuse native)   ==========*/
+        // Chargée seulement sur les pages qui ont une galerie, au premier clic sur une image : le clic est retenu,
+        // le script de la visionneuse (vendor-src/lightbox.js, ~3 Ko) est téléchargé puis ouvre l'image demandée.
         if (document.querySelector('.popup-gallery-item')) {
-            var magnificReady = false;
-            // Pas de préchargement : le premier clic sur une image charge la bibliothèque puis rejoue le clic (ci-dessous).
             document.addEventListener('click', function (e) {
-                if (magnificReady || e.__replayed) {
-                    return;
-                }
                 var item = e.target.closest ? e.target.closest('.popup-gallery-item') : null;
-                if (!item) {
+                if (!item || e.defaultPrevented || e.button > 0 || e.ctrlKey || e.metaKey || e.shiftKey) {
                     return;
                 }
                 e.preventDefault();
-                e.stopImmediatePropagation();
-                loadVendor('magnific').then(function () {
-                    magnificReady = true;
-                    var again = new MouseEvent('click', {bubbles: true, cancelable: true, view: window});
-                    again.__replayed = true;
-                    item.dispatchEvent(again);
+                loadVendor('lightbox').then(function () {
+                    window.cnddLightbox(item);
+                }, function () {
+                    window.location.href = item.href;
                 });
-            }, true);
+            });
         }
     }
 

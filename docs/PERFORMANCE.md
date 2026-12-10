@@ -1,7 +1,7 @@
 # Performance du front public
 
 ## Assets (sources et build)
-- Sources : `public/assets/css/{fonts,libraries,style,icons,a11y}.css` et `public/assets/js/{jquery-3.7.1.min,main}.js` et `public/assets/js/vendor-src/`.
+- Sources : `public/assets/css/{fonts,libraries,style,icons,a11y}.css` et `public/assets/js/main.js` et `public/assets/js/vendor-src/`.
 - Build : `npm install && npm run build` (`scripts/build-front-assets.mjs`) produit `public/assets/css/app.min.css` (concaténé, purgé avec PurgeCSS et minifié) et `public/assets/js/app.min.js` (minifié, chargé en `defer`).
 - **À relancer après toute modification d'un fichier source**, puis déployer les deux fichiers `app.min.*` (l'URL porte `?v=filemtime`, le cache navigateur est donc invalidé automatiquement).
 - Si une classe CSS est ajoutée dynamiquement (PHP/JS) sous une forme que PurgeCSS ne peut pas lire, l'ajouter à la liste blanche (`safelist`) du script.
@@ -34,19 +34,22 @@ Après modification : `php artisan config:clear`.
 Livewire envoie `Cache-Control: no-store` sur toute page contenant un composant. Le middleware `AllowBackForwardCache` rétablit le cache de navigation (bfcache) sur les pages publiques en lecture seule ; l'administration garde `no-store`.
 
 ## JavaScript (chargement à la demande)
-Seul `main.js` (`app.min.js`, **7 Ko**, JavaScript natif : menu mobile, sous-menus, barre collante, retour en haut, carrousels et galerie à déclencher) est chargé avec la page. **jQuery n'est plus chargé avec la page** : il n'est téléchargé (`vendor/jquery.min.js`, 88 Ko) qu'avec Slick ou Magnific Popup, qui en dépendent. Le reste arrive quand la page en a besoin :
+Seul `main.js` (`app.min.js`, **7 Ko**, JavaScript natif : menu mobile, sous-menus, barre collante, retour en haut, carrousels et galerie à déclencher) est chargé avec la page. **Plus aucun jQuery** (ni Slick ni Magnific Popup) : carrousels et visionneuse sont natifs. Le reste arrive quand la page en a besoin :
 
 | Bibliothèque | Fichier | Quand elle se charge |
 |---|---|---|
 | Bootstrap JS (Popper inclus) : menus mobiles, accordéons, onglets | `assets/js/vendor/bootstrap.min.js` | À l'inactivité du navigateur après le chargement, ou au premier clic sur un élément `data-bs-toggle` (le clic est mis en attente puis rejoué) |
-| jQuery + Slick + initialisation des carrousels (`vendor-src/carousel-init.js`) | `assets/js/vendor/jquery.min.js` puis `slick.min.js` | Carrousel visible à l'ouverture : à l'inactivité (la première diapositive est déjà affichée par le CSS) ; carrousel plus bas : à 600 px de l'écran |
-| jQuery + Magnific Popup + initialisation de la galerie (`vendor-src/gallery-init.js`) | `assets/js/vendor/jquery.min.js` puis `magnific.min.js` | Pages avec galerie seulement : au premier clic sur une image (le clic est rejoué) |
+| Carrousels natifs (`vendor-src/carousel.js`, 8 Ko, même balisage et mêmes classes `.slick-*` que Slick : boucle infinie par clones, fondu pour le diaporama d'accueil, balayage tactile/souris, flèches du clavier, points, pause WCAG 2.2.2, aucun défilement automatique ni animation en mouvement réduit) | `assets/js/vendor/carousel.min.js` | Carrousel visible à l'ouverture : au premier geste ou 10 s après le chargement (la première diapositive est déjà affichée par le CSS) ; carrousel plus bas : à 600 px de l'écran |
+| Visionneuse d'images native (`vendor-src/lightbox.js`, 4 Ko, classes `.mfp-*` conservées : Échap, flèches, focus piégé puis rendu, balayage) | `assets/js/vendor/lightbox.min.js` | Pages avec galerie seulement : au premier clic sur une image |
 | Livewire + Alpine (~150 Ko) | route Livewire | Au premier geste (toucher, clic, clavier, focus), quand un formulaire approche de l'écran (400 px), ou pour rejouer un clic/envoi arrivé trop tôt. Téléchargement discret (prefetch) à l'inactivité. Voir `partials/front/livewire-lazy.blade.php` |
 | Google Analytics | `googletagmanager.com` | Au premier geste ou 6 s après le chargement (la file `gtag()` est prête tout de suite) |
 
+Jamais de jQuery : si un nouveau code a besoin d'une bibliothèque, l'ajouter comme `vendor-src/*.js` dans `scripts/build-front-assets.mjs`. Les règles du carrousel Bootstrap (`.carousel-item`, `.carousel-control-*`...) ne sont plus gardées dans les feuilles sur mesure (inutilisées, environ 3,7 Ko).
+
+Historique : jQuery (88 Ko) + Slick (45 Ko) + Magnific Popup (21 Ko) = 154 Ko remplacés par 12 Ko natifs. Sans effet mesurable sur le score Lighthouse de l'accueil (ces scripts n'étaient déjà pas chargés pendant la mesure), mais moins de JavaScript à télécharger et à exécuter dès qu'un visiteur fait défiler la page.
+
 jQuery Nice Select est supprimé : aucun `<select>` public ne l'utilisait. Les sources des bibliothèques sont dans `assets/js/vendor-src/`, le build (`npm run build`) produit `app.min.js` et `vendor/*.min.js`. Ajouter un composant qui a besoin de Livewire dès l'ouverture de la page (par exemple `wire:init` ou `wire:poll`) demande de charger Livewire immédiatement dans le partial.
 
-Si un nouveau code a besoin de jQuery, le placer dans un fichier `vendor-src/*-init.js` ajouté à `slick` ou `magnific` dans `scripts/build-front-assets.mjs` (et `CNDD_DEPS` dans `main.js`), jamais dans `main.js`.
 
 Historique : `plugins.js` ne contenait plus que 5 bibliothèques (bundle 356 Ko → 240 Ko). Il est maintenant découpé (ci-dessus).
 
@@ -67,7 +70,7 @@ Historique : `plugins.js` ne contenait plus que 5 bibliothèques (bundle 356 Ko 
 - les règles dont au moins un élément existe dans la page, à 390, 768 et 1350 px, après avoir fait défiler toute la page (états `:hover`, `:focus` et pseudo-éléments compris) ;
 - toutes les règles dont les classes figurent dans le gabarit Blade de la page, de la mise en page, des partiels et composants Livewire inclus et des vues de pagination : états vides, messages de succès ou d'erreur affichés par Livewire après un envoi, pagination ;
 - les classes d'état posées par les scripts (menu mobile `menu-opened`, `actived`, `show`, barre collante, validation `is-invalid`...), même absentes de la page au moment de la mesure ;
-- tout Slick (`.slick-*`, `carousel-*`) si la page contient un carrousel, et tout Magnific Popup (`.mfp-*`) si elle contient une galerie : ces composants s'initialisent après le chargement (jQuery à la demande), sans leurs règles la piste déborde et la page défile horizontalement ;
+- tout Slick (`.slick-*`, `carousel-*`) si la page contient un carrousel, et tout Magnific Popup (`.mfp-*`) si elle contient une galerie : ces composants s'initialisent après le chargement (scripts natifs à la demande), sans leurs règles la piste déborde et la page défile horizontalement ;
 - toutes les règles de balises seules (`h1`, `ul`, `table`, `blockquote`...) : le contenu riche saisi en administration peut en utiliser que la page mesurée n'a pas ;
 - les `@font-face`, `@keyframes` et `@property` utilisés par les règles gardées.
 

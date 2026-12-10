@@ -58,7 +58,9 @@ const DYNAMIC = /\.(show|collapsing|collapsed?|opened?|active|actived|inActive|m
 // Composants initialisés après le chargement (Slick, Magnific Popup) : toutes leurs règles sont gardées dès que la page
 // contient un carrousel ou un déclencheur de fenêtre d'images, même si Slick n'a pas encore posé ses classes. Sans elles la
 // piste du carrousel déborde et la page défile horizontalement.
-const CAROUSEL = /\.slick-|carousel-/;
+// Les règles du carrousel Bootstrap (.carousel-item, .carousel-control-*, .carousel-indicators...) ne servent à rien : le site n'utilise
+// que les carrousels natifs au balisage Slick (voir vendor-src/carousel.js), elles ne sont donc pas gardées.
+const CAROUSEL = /\.slick-|carousel-(?!item|inner|control|indicators|caption|fade|dark)/;
 const POPUP = /\.mfp-/;
 
 // Largeurs d'écran d'un téléphone, d'une tablette et d'un ordinateur : le DOM est le même, seules les requêtes média changent.
